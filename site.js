@@ -14,13 +14,20 @@
   addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
   matchMedia('(min-width:1001px)').addEventListener('change',()=>setMenu(false));
 
-  // Kapak videosu: durdur/oynat, hareketi azalt ayarına uy
+  // Kapak videosu: durdur/oynat
   const v=$('hero-video'),vb=$('hero-dur');
   if(v){
     const yaz=()=>{vb.classList.toggle('durdu',v.paused);vb.setAttribute('aria-label',v.paused?'Videoyu oynat':'Videoyu durdur');};
+    let elleDurdu=false;
+    const oynat=()=>{if(elleDurdu||!v.paused)return;v.muted=true;v.play().catch(()=>{});};
     v.addEventListener('play',yaz);v.addEventListener('pause',yaz);
-    vb.addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause());
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();}
+    vb.addEventListener('click',e=>{e.stopPropagation();if(v.paused){elleDurdu=false;oynat();}else{elleDurdu=true;v.pause();}});
+    // Telefon (ör. düşük güç modu) kendiliğinden oynatmayı engellerse ilk dokunuşta başlat
+    oynat();
+    v.addEventListener('canplay',oynat,{once:true});
+    ['touchend','click','keydown'].forEach(t=>addEventListener(t,e=>{if(!vb.contains(e.target))oynat();},{passive:true}));
+    addEventListener('pageshow',oynat);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)oynat();});
     yaz();
   }
 
