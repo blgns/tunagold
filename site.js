@@ -1,7 +1,5 @@
 (()=>{
   const $=id=>document.getElementById(id);
-  const WA='905337144284';
-  const KAT={yuzuk:['Yüzükler','Yüzük'],kolye:['Kolyeler','Kolye'],kupe:['Küpeler','Küpe'],bilezik:['Bilezikler','Bilezik']};
 
   // Üst menü
   const hdr=$('hdr'),burger=$('burger');
@@ -48,47 +46,24 @@
     rail.scrollBy({left:step*b.dataset.dir,behavior:'smooth'});
   }));
 
-  // Ürünler
-  const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt)e.textContent=txt;return e;};
-  const ad=u=>u.ad||`${u.ayar} Ayar Altın ${KAT[u.kategori][1]}`;
-  const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
-  const kart=u=>{
-    const a=el('a','pcard');a.target='_blank';a.rel='noopener';
-    a.href=wa(`Merhaba, "${ad(u)}" ürününüzün fiyatını öğrenmek istiyorum.\n${new URL(u.foto,location.href)}`);
-    const p=el('div','pimg'),i=el('img');i.src=u.foto;i.alt=ad(u);i.loading='lazy';p.append(i);
-    const m=el('div','pmeta');m.append(el('div','pname',ad(u)));
-    if(u.ad)m.append(el('div','ayar',`${u.ayar} Ayar · Altın`));
-    m.append(el('div','price','Fiyat için sor'));
-    a.append(p,m);return a;
-  };
-  const yukle=()=>fetch('urunler.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(l=>l.filter(u=>!u.gizli&&KAT[u.kategori]));
+  // Eski kategori adreslerini yeni sayfalara taşı
+  const eski={yuzuk:'altin-yuzuk.html',kolye:'altin-kolye.html',kupe:'altin-kupe.html',bilezik:'altin-bilezik.html'}[new URLSearchParams(location.search).get('cat')];
+  if(eski&&location.pathname.endsWith('collections.html'))location.replace(eski);
 
-  if($('prods'))yukle().then(l=>{
-    if(!l.length)return;
-    $('prods').append(...l.slice(0,8).map(kart));
-    $('yeniler').hidden=false;
-    document.querySelector('.rail-nav').hidden=l.length<3;
-  }).catch(()=>{});
+  // Az ürün varsa şerit oklarını gizle
+  const serit=$('prods');
+  if(serit&&serit.children.length<3)document.querySelector('.rail-nav').hidden=true;
 
-  if($('grid')){
-    const q=new URLSearchParams(location.search).get('cat');
-    let kat=KAT[q]?q:'',ayar=0,liste=[],hata=false;
-    const dugme=(kutu,secenek,al,yaz)=>secenek.forEach(([v,t])=>{
-      const b=el('button','',t);b.type='button';b._g=()=>b.setAttribute('aria-pressed',al()===v);
-      b.addEventListener('click',()=>{yaz(v);ciz();});kutu.append(b);
+  // Ayar süzgeci (ürünler sayfanın kodunda hazır gelir)
+  const grid=$('grid'),fa=$('f-ayar');
+  if(grid&&grid.querySelector('.pcard')){
+    fa.hidden=false;
+    fa.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      fa.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      let n=0;
+      grid.querySelectorAll('.pcard').forEach(k=>{k.hidden=!!b.dataset.ayar&&k.dataset.ayar!==b.dataset.ayar;if(!k.hidden)n++;});
+      $('bos').hidden=n>0;
     });
-    const ciz=()=>{
-      document.querySelectorAll('.filters button').forEach(b=>b._g());
-      $('baslik').textContent=kat?KAT[kat][0]:'Tüm ürünler';
-      const s=liste.filter(u=>(!kat||u.kategori===kat)&&(!ayar||u.ayar===ayar));
-      if(s.length)return $('grid').replaceChildren(...s.map(kart));
-      const k=el('div','empty'),b=el('a','pill pill-dark',"WhatsApp'tan sorun");
-      b.href=wa(`Merhaba, ${kat?KAT[kat][0].toLocaleLowerCase('tr'):'ürünleriniz'} hakkında bilgi almak istiyorum.`);b.target='_blank';b.rel='noopener';
-      k.append(el('h2','',hata?'Ürünler yüklenemedi':'Yeni ürünler hazırlanıyor'),el('p','',hata?'Sayfayı yenileyebilir ya da bize doğrudan yazabilirsiniz.':'Mağazamızdaki güncel modeller için bize yazın, fotoğraf gönderelim.'),b);
-      $('grid').replaceChildren(k);
-    };
-    dugme($('f-kat'),[['','Tümü'],...Object.entries(KAT).map(([k,v])=>[k,v[0]])],()=>kat,v=>{kat=v;history.replaceState(null,'',v?'?cat='+v:location.pathname);});
-    dugme($('f-ayar'),[[0,'Tüm ayarlar'],[14,'14 Ayar'],[18,'18 Ayar'],[22,'22 Ayar']],()=>ayar,v=>ayar=v);
-    yukle().then(l=>liste=l).catch(()=>hata=true).then(ciz);
   }
 })();

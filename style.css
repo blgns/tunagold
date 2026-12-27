@@ -65,6 +65,7 @@ body.open .scrim{opacity:1;visibility:visible}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,13,.72),transparent 55%)}
 .hero .inner{position:relative;z-index:2;width:100%;padding-bottom:56px;text-align:center}
 .hero .label{color:rgba(255,255,255,.88)}
+.hero h1 .label{display:block;font-family:var(--sans);line-height:1.5;margin-bottom:12px}
 .hero h1{font-size:clamp(2.4rem,4.8vw,4.2rem);margin:12px 0 28px}
 
 /* DÜĞMELER */
@@ -110,7 +111,7 @@ section{padding:clamp(72px,8.5vw,128px) 0}
 .pcard .pimg{position:relative;aspect-ratio:4/5;background:var(--paper);overflow:hidden}
 .pcard .tag{position:absolute;z-index:1;top:14px;left:14px;font-size:.74rem;font-weight:500;background:var(--white);padding:4px 11px}
 .pcard .pmeta{padding:18px 2px 0;text-align:center}
-.pcard .pname{font-family:var(--serif);font-size:1.25rem;line-height:1.25}
+.pcard .pname{font-weight:400;font-family:var(--serif);font-size:1.25rem;line-height:1.25}
 .pcard .ayar{font-size:.86rem;color:var(--soft);margin:4px 0 8px}
 .pcard .price{font-size:.86rem;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
@@ -196,15 +197,23 @@ img[src$="hakkimizda.jpg"]{object-position:50% 25%}
 .page-top{padding:64px 0 0}
 .page-top h1{font-size:clamp(2.3rem,4.2vw,3.6rem);text-align:center}
 .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:30px 0 0}
-.filters button{font:inherit;font-size:1rem;color:var(--soft);background:none;border:0;border-bottom:1px solid transparent;padding:10px 2px;min-height:44px;cursor:pointer}
-.filters button:hover{color:var(--ink)}
-.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.filters a,.filters button{font:inherit;font-size:1rem;color:var(--soft);background:none;border:0;border-bottom:1px solid transparent;padding:10px 2px;min-height:44px;cursor:pointer}
+.filters a:hover,.filters button:hover{color:var(--ink)}
+.filters a[aria-current],.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .filters.sub{margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 20px;padding:52px 0 110px}
 .empty{grid-column:1/-1;text-align:center;padding:40px 0}
 .empty h2{font-size:1.9rem;margin-bottom:12px}
 .empty p{color:var(--soft);margin:0 auto 28px;max-width:440px}
 [hidden]{display:none!important}
+
+.crumb{text-align:center;font-size:.86rem;color:var(--faint);margin-bottom:14px}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.giris{max-width:620px;margin:16px auto 0;text-align:center;color:var(--soft)}
+.sss{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;max-width:1120px;margin:0 auto;border-top:1px solid var(--line)}
+.sss div{padding:28px 0;border-bottom:1px solid var(--line)}
+.sss h3{font-size:1.3rem;margin-bottom:8px}
+.sss p{color:var(--soft)}
 
 /* KAPAK VİDEOSU */
 .hero{background:#0B201B}
@@ -264,6 +273,8 @@ img[src$="hakkimizda.jpg"]{object-position:50% 25%}
   .pcard .pimg{aspect-ratio:3/4}
   .pcard .tag{top:10px;left:10px}
   .manifesto{padding:0}
+  .sss{grid-template-columns:1fr}
+  .sss div{padding:22px 0}
   .split{grid-template-columns:1fr}
   .split .photo{min-height:0;height:auto;aspect-ratio:4/5}
   .split .txt{padding:48px 18px 60px;text-align:center}

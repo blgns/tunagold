@@ -75,15 +75,20 @@ async function gh(yol,sec={}){
 const b64=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o);};
 const coz=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 async function listeAl(){
-  const d=await gh(`/contents/urunler.json?ref=${DAL}`);
-  return {sha:d.sha,liste:JSON.parse(coz(d.content))};
+  const d=await gh(`/contents/liste.json?ref=${DAL}`),liste=JSON.parse(coz(d.content));
+  // Eski listede kalıp yenisine geçmemiş ürün varsa kaybetme
+  try{
+    const e=await gh(`/contents/urunler.json?ref=${DAL}`);
+    for(const u of JSON.parse(coz(e.content)))if(!liste.some(x=>x.id===u.id))liste.push(u);
+  }catch{}
+  return {sha:d.sha,liste};
 }
 // Listeyi güncel haliyle alıp değiştirir; aynı anda başka kayıt olduysa yeniden dener
 async function listeYaz(degistir,mesaj){
   for(let i=0;;i++){
     const {sha,liste}=await listeAl();
     const yeni=degistir(liste);
-    try{await gh('/contents/urunler.json',{method:'PUT',body:JSON.stringify({message:mesaj,branch:DAL,sha,content:b64(JSON.stringify(yeni,null,1)+'\n')})});return yeni;}
+    try{await gh('/contents/liste.json',{method:'PUT',body:JSON.stringify({message:mesaj,branch:DAL,sha,content:b64(JSON.stringify(yeni,null,1)+'\n')})});return yeni;}
     catch(e){if(e.kod!==409||i>=3)throw e;await new Promise(r=>setTimeout(r,900*(i+1)));}
   }
 }
@@ -109,7 +114,7 @@ const E={
       b.disabled=true;b.textContent='Kontrol ediliyor';
       try{
         await gh('/git/blobs',{method:'POST',key,body:JSON.stringify({content:'kontrol',encoding:'utf-8'})});
-        await gh(`/contents/urunler.json?ref=${DAL}`,{key});
+        await gh(`/contents/liste.json?ref=${DAL}`,{key});
         localStorage.setItem(ANAHTAR,key);git('ana',{yerine:true});
       }catch(e){E_goster('kurulum',e.kod?'Anahtar çalışmadı. Yalnızca "tunagold" deposu seçili ve Contents izni "Read and write" olmalı.':e.message);}
     },'ana');
