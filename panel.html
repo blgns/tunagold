@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2C3B35">
+<meta name="apple-mobile-web-app-title" content="Tuna Gold">
+<title>Tuna Gold Ürün Ekle</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:22px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#171715;background:#fff;-webkit-text-size-adjust:100%}
+main{max-width:560px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:22px 20px 36px;display:flex;flex-direction:column;gap:18px}
+section{display:flex;flex-direction:column;gap:18px;flex:1}
+h1{font-size:32px;line-height:1.2;font-weight:700;outline:none}
+p{color:#44443f}
+button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:84px;padding:16px 20px;font:inherit;font-size:26px;font-weight:700;line-height:1.2;border-radius:16px;border:3px solid #2C3B35;background:#fff;color:#2C3B35;cursor:pointer;text-align:center;text-decoration:none;touch-action:manipulation}
+button:active,.btn:active{background:#e7ece9}
+.ana{background:#2C3B35;color:#fff}
+.ana:active{background:#1c2723}
+.dev{min-height:150px;font-size:32px}
+.geri{width:auto;align-self:flex-start;min-height:56px;font-size:22px;padding:8px 22px;border-width:2px;border-color:#8b8b84;color:#171715}
+.kirmizi{border-color:#a3261c;color:#a3261c}
+.logo{width:150px;margin:14px auto 10px;display:block}
+.foto{width:100%;max-height:52vh;object-fit:contain;border-radius:12px;background:#f1efe9}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+input[type=file]:focus-visible+.btn,button:focus-visible{outline:4px solid #c08a2b;outline-offset:3px}
+label.yazi{display:block;font-weight:600}
+.kutu{width:100%;margin-top:8px;font:inherit;font-size:24px;padding:16px;border:2px solid #8b8b84;border-radius:12px}
+.hata{background:#fbe9e7;border:2px solid #a3261c;border-radius:12px;padding:16px;color:#6d150d}
+.urun{border-top:2px solid #dcd9d0;padding-top:18px;display:grid;grid-template-columns:120px 1fr;gap:14px 16px;align-items:center}
+.urun img{width:120px;height:120px;object-fit:cover;border-radius:10px;background:#f1efe9}
+.urun button{grid-column:1/-1;min-height:66px;font-size:23px}
+.urun.yok img{opacity:.45}
+.orta{justify-content:center;text-align:center}
+.tik{font-size:90px;line-height:1;color:#2C3B35}
+.don{width:70px;height:70px;margin:0 auto;border:7px solid #dcd9d0;border-top-color:#2C3B35;border-radius:50%;animation:d 1s linear infinite}
+@keyframes d{to{transform:rotate(1turn)}}
+ol{padding-left:28px;display:grid;gap:10px;font-size:19px}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+(()=>{
+const DEPO='blgns/tunagold',DAL='main',ANAHTAR='tg_anahtar';
+const API='https://api.github.com/repos/'+DEPO;
+const KAT=[['yuzuk','Yüzük'],['kolye','Kolye'],['kupe','Küpe'],['bilezik','Bilezik']];
+const KADI=Object.fromEntries(KAT);
+const m=document.getElementById('m');
+let taslak=null,mesgul=false,ekran='';
+
+const oku=()=>{try{return localStorage.getItem(ANAHTAR)||'';}catch{return '';}};
+const el=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c.filter(Boolean));return e;};
+const dugme=(t,f,c='')=>el('button',{type:'button',className:c,onclick:f,textContent:t});
+const adi=u=>u.ad||`${u.ayar} Ayar Altın ${KADI[u.kategori]}`;
+
+class Sorun extends Error{}
+async function gh(yol,sec={}){
+  let r;
+  try{r=await fetch(API+yol,{cache:'no-store',...sec,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+(sec.key||oku())}});}
+  catch{throw new Sorun('İnternet bağlantısı yok gibi görünüyor. İnternetinizi kontrol edip tekrar deneyin.');}
+  if(r.ok)return r.json();
+  const e=new Sorun(r.status===401||r.status===403||r.status===404
+    ?'Site bağlantısının süresi dolmuş olabilir. Lütfen siteyi kuran kişiye haber verin.'
+    :'Bir sorun oldu. Biraz bekleyip tekrar deneyin.');
+  e.kod=r.status;throw e;
+}
+const b64=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o);};
+const coz=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function listeAl(){
+  const d=await gh(`/contents/urunler.json?ref=${DAL}`);
+  return {sha:d.sha,liste:JSON.parse(coz(d.content))};
+}
+// Listeyi güncel haliyle alıp değiştirir; aynı anda başka kayıt olduysa yeniden dener
+async function listeYaz(degistir,mesaj){
+  for(let i=0;;i++){
+    const {sha,liste}=await listeAl();
+    const yeni=degistir(liste);
+    try{await gh('/contents/urunler.json',{method:'PUT',body:JSON.stringify({message:mesaj,branch:DAL,sha,content:b64(JSON.stringify(yeni,null,1)+'\n')})});return yeni;}
+    catch(e){if(e.kod!==409||i>=3)throw e;await new Promise(r=>setTimeout(r,900*(i+1)));}
+  }
+}
+function kucult(dosya){
+  return new Promise((ok,no)=>{
+    const u=URL.createObjectURL(dosya),i=new Image();
+    i.onload=()=>{
+      const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');
+      c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));
+    };
+    i.onerror=()=>{URL.revokeObjectURL(u);no(new Sorun('Bu fotoğraf açılamadı. Lütfen başka bir fotoğraf seçin.'));};
+    i.src=u;
+  });
+}
+
+const E={
+  kurulum(hata){
+    const k=el('input',{className:'kutu',type:'password',autocomplete:'off',id:'k'});
+    const b=dugme('Bağlan',async()=>{
+      const key=k.value.trim();if(!key)return k.focus();
+      b.disabled=true;b.textContent='Kontrol ediliyor';
+      try{
+        await gh('/git/blobs',{method:'POST',key,body:JSON.stringify({content:'kontrol',encoding:'utf-8'})});
+        await gh(`/contents/urunler.json?ref=${DAL}`,{key});
+        localStorage.setItem(ANAHTAR,key);git('ana',{yerine:true});
+      }catch(e){E_goster('kurulum',e.kod?'Anahtar çalışmadı. Yalnızca "tunagold" deposu seçili ve Contents izni "Read and write" olmalı.':e.message);}
+    },'ana');
+    return [baslik('İlk kurulum'),el('p',{textContent:'Bu ekranı siteyi kuran kişi bir kez doldurur.'}),hataKutu(hata),
+      el('ol',{},...['Bu sayfayı önce telefonun ana ekranına ekleyin ve oradan açın.','GitHub anahtarını aşağıya yapıştırın.'].map(t=>el('li',{textContent:t}))),
+      el('label',{className:'yazi',htmlFor:'k'},'GitHub anahtarı',k),b];
+  },
+  ana(){
+    taslak=null;
+    return [el('img',{className:'logo',src:'icon-512.png',alt:'Tuna Gold'}),dugme('Yeni Ürün Ekle',()=>{taslak={};git('foto');},'ana dev'),dugme('Ürünlerim',()=>git('liste'),'dev')];
+  },
+  foto(hata){
+    const s=el('input',{type:'file',accept:'image/*',id:'f'});
+    s.onchange=async()=>{
+      if(!s.files[0])return;
+      try{taslak.foto=await kucult(s.files[0]);taslak.id=null;E_goster('foto');}catch(e){E_goster('foto',e.message);}
+    };
+    const sec=el('label',{className:'btn'+(taslak.foto?'':' ana dev'),htmlFor:'f',textContent:taslak.foto?'Başka Fotoğraf Seç':'Fotoğraf Çek veya Seç'});
+    return [geri(),baslik(taslak.foto?'Fotoğraf güzel mi?':'Ürünün fotoğrafı'),hataKutu(hata),
+      taslak.foto&&el('img',{className:'foto',src:taslak.foto,alt:'Seçtiğiniz fotoğraf'}),
+      taslak.foto&&dugme('Evet, Devam Et',()=>git('kategori'),'ana'),s,sec];
+  },
+  kategori(){return [geri(),baslik('Bu ürün nedir?'),...KAT.map(([k,a])=>dugme(a,()=>{taslak.kategori=k;git('ayar');}))];},
+  ayar(){return [geri(),baslik('Kaç ayar?'),...[14,18,22].map(a=>dugme(a+' Ayar',()=>{taslak.ayar=a;git('son');}))];},
+  son(hata){
+    const k=el('input',{className:'kutu',type:'text',maxLength:60,id:'a',value:taslak.ad||'',oninput:()=>{taslak.ad=k.value.trim();b.textContent=adi(taslak);}});
+    const b=baslik(adi(taslak));
+    return [geri(),b,hataKutu(hata),el('img',{className:'foto',src:taslak.foto,alt:adi(taslak)}),
+      dugme(hata?'Tekrar Dene':'Siteye Koy',yayinla,'ana dev'),
+      el('label',{className:'yazi',htmlFor:'a'},'İsterseniz ürüne ad yazın',k)];
+  },
+  bekle(t){return [el('div',{className:'don'}),baslik(t||'Lütfen bekleyin')];},
+  tamam(){return [el('div',{className:'tik',textContent:'✓'}),baslik('Tamam, ürün eklendi'),el('p',{textContent:'Birkaç dakika içinde sitede görünür.'}),dugme('Bir Ürün Daha Ekle',()=>{taslak={};git('foto');},'ana'),dugme('Bitti',()=>git('ana'))];},
+  liste(){
+    const y=el('div',{style:'display:grid;gap:18px'},el('div',{className:'don'}));
+    listeAl().then(({liste})=>listeCiz(y,liste)).catch(e=>y.replaceChildren(hataKutu(e.message),dugme('Tekrar Dene',()=>E_goster('liste'))));
+    return [geri(),baslik('Ürünlerim'),y];
+  },
+};
+let secili=null;
+E.sor=hata=>[geri(),baslik('Bu ürün siteden kalksın mı?'),hataKutu(hata),el('img',{className:'foto',src:yolla(secili),alt:adi(secili)}),el('p',{textContent:adi(secili)}),
+  dugme('Hayır, Kalsın',()=>history.back(),'ana'),dugme('Evet, Kaldır',()=>gizle(secili,true),'kirmizi')];
+const yolla=u=>u.foto;
+
+function listeCiz(y,liste){
+  const satir=u=>{
+    const i=el('img',{src:yolla(u),alt:'',loading:'lazy'});
+    // Yeni eklenen fotoğraf siteye henüz ulaşmadıysa doğrudan depodan al
+    i.onerror=()=>{i.onerror=null;gh(`/contents/${u.foto}?ref=${DAL}`).then(d=>{if(d.content)i.src='data:image/jpeg;base64,'+d.content.replace(/\s/g,'');}).catch(()=>{});};
+    return el('div',{className:'urun'+(u.gizli?' yok':'')},i,el('div',{textContent:adi(u)}),
+      u.gizli?dugme('Siteye Geri Koy',()=>gizle(u,false)):dugme('Kaldır',()=>{secili=u;git('sor');},'kirmizi'));
+  };
+  const v=liste.filter(u=>!u.gizli),g=liste.filter(u=>u.gizli);
+  y.replaceChildren(...(v.length?v.map(satir):[el('p',{textContent:'Sitede henüz ürün yok.'})]),...(g.length?[el('h1',{textContent:'Kaldırdıklarım'}),...g.map(satir)]:[]));
+}
+async function yayinla(){
+  if(mesgul)return;mesgul=true;E_goster('bekle','Ürün siteye konuyor');
+  try{
+    const t=taslak;
+    if(!t.id){
+      const id=Date.now().toString(36);
+      await gh(`/contents/urunler/${id}.jpg`,{method:'PUT',body:JSON.stringify({message:'Ürün fotoğrafı',branch:DAL,content:t.foto.split(',')[1]})});
+      t.id=id;
+    }
+    const u={id:t.id,kategori:t.kategori,ayar:t.ayar,foto:`urunler/${t.id}.jpg`};if(t.ad)u.ad=t.ad;
+    await listeYaz(l=>[u,...l.filter(x=>x.id!==u.id)],'Ürün eklendi: '+adi(u));
+    mesgul=false;taslak=null;git('tamam',{yerine:true});
+  }catch(e){mesgul=false;E_goster('son',mesajla(e));}
+}
+async function gizle(u,g){
+  if(mesgul)return;mesgul=true;E_goster('bekle',g?'Ürün kaldırılıyor':'Ürün geri konuyor');
+  try{
+    await listeYaz(l=>l.map(x=>{if(x.id!==u.id)return x;const y={...x};if(g)y.gizli=true;else delete y.gizli;return y;}),(g?'Ürün kaldırıldı: ':'Ürün geri kondu: ')+adi(u));
+    mesgul=false;if(g)history.back();else E_goster('liste');
+  }catch(e){mesgul=false;if(g)E_goster('sor',mesajla(e));else{E_goster('liste');m.querySelector('h1').after(hataKutu(mesajla(e)));}}
+}
+const mesajla=e=>e instanceof Sorun?e.message:'Bir sorun oldu. Biraz bekleyip tekrar deneyin.';
+const baslik=t=>el('h1',{textContent:t,tabIndex:-1});
+const geri=()=>dugme('← Geri',()=>history.back(),'geri');
+const hataKutu=t=>t&&el('div',{className:'hata',role:'alert',textContent:t});
+
+function E_goster(ad,x){
+  ekran=ad;
+  const s=el('section',{className:ad==='bekle'||ad==='tamam'?'orta':''},...E[ad](x));
+  m.replaceChildren(s);scrollTo(0,0);s.querySelector('h1')?.focus({preventScroll:true});
+}
+function git(ad,{yerine}={}){history[yerine?'replaceState':'pushState']({ad},'');E_goster(ad);}
+addEventListener('popstate',e=>{
+  if(mesgul){history.pushState({ad:'bekle'},'');return;}
+  let ad=e.state?.ad||'ana';
+  const gerek={kategori:'foto',ayar:'kategori',son:'ayar'}[ad];
+  if(!oku())ad='kurulum';
+  else if((ad==='foto'||gerek)&&!taslak||ad==='sor'&&!secili||ad==='bekle'||ad==='tamam'||ad==='kurulum')ad='ana';
+  E_goster(ad);
+});
+const ilk=oku()?'ana':'kurulum';history.replaceState({ad:ilk},'');E_goster(ilk);
+})();
+</script>
+</body>
+</html>
