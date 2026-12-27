@@ -14,6 +14,16 @@
   addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
   matchMedia('(min-width:1001px)').addEventListener('change',()=>setMenu(false));
 
+  // Kapak videosu: durdur/oynat, hareketi azalt ayarına uy
+  const v=$('hero-video'),vb=$('hero-dur');
+  if(v){
+    const yaz=()=>{vb.classList.toggle('durdu',v.paused);vb.setAttribute('aria-label',v.paused?'Videoyu oynat':'Videoyu durdur');};
+    v.addEventListener('play',yaz);v.addEventListener('pause',yaz);
+    vb.addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause());
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();}
+    yaz();
+  }
+
   // Görünme efekti
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
