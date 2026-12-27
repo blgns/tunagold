@@ -2,503 +2,211 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tuna Gold Kuyumculuk | Turgutlu Güvenilir Altın &amp; Takı</title>
-<meta name="description" content="1995'ten beri Turgutlu'da hizmet veren Tuna Gold; sertifikalı 14, 18 ve 22 ayar altın yüzük, kolye, küpe, bilezik ve özel tasarım takılar sunar.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#2C3B35">
-<meta property="og:title" content="Tuna Gold Kuyumculuk | Turgutlu Güvenilir Altın & Takı">
-<meta property="og:description" content="1995'ten beri Turgutlu'da sertifikalı altın takı koleksiyonları.">
-<meta property="og:image" content="https://tuna-gold.com/arkaplan.jpg">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="tr_TR">
-<link rel="canonical" href="https://tuna-gold.com/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-title" content="Tuna Gold">
+<title>Tuna Gold Ürün Ekle</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <style>
-  :root{
-    --white:#FFFFFF;
-    --paper:#F7F5F0;
-    --ink:#171715;
-    --soft:#5F5F59;
-    --faint:#75756E;
-    --line:#E4E1D8;
-    --green:#2C3B35;
-    --gold:#8A6A34;
-    --serif:"Newsreader",Georgia,"Times New Roman",serif;
-    --sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --maxw:1480px;
-    --ease:cubic-bezier(.22,.61,.36,1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:110px;-webkit-text-size-adjust:100%}
-  body{font-family:var(--sans);color:var(--ink);background:var(--white);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  img{display:block;max-width:100%}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 44px}
-  .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--faint)}
-  h1,h2{font-family:var(--serif);font-weight:300;line-height:1.12;letter-spacing:-.012em;text-wrap:balance}
-  h3{font-family:var(--serif);font-weight:400;line-height:1.2}
-
-  /* DUYURU */
-  .ann{background:var(--green);color:#F3F0E8;text-align:center;font-size:.8rem;letter-spacing:.02em;padding:10px 16px}
-
-  /* ÜST MENÜ */
-  header{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--line)}
-  .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:14px}
-  .nav-left,.nav-right{display:flex;align-items:center;gap:26px}
-  .nav-right{justify-content:flex-end}
-  .nav-link{display:inline-flex;align-items:center;gap:9px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;min-height:44px;transition:color .3s}
-  .nav-link:hover{color:var(--gold)}
-  .nav-link svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4}
-  .logo img{height:88px;width:auto;transition:height .4s var(--ease)}
-  header.shrink .logo img{height:54px}
-  .menu{display:flex;justify-content:center;gap:38px;list-style:none;padding:4px 0 14px}
-  .menu a{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
-  .menu a:hover{background-size:100% 1px}
-  .burger{display:none;flex-direction:column;justify-content:center;gap:6px;background:none;border:0;cursor:pointer;width:44px;height:44px;margin-left:-10px;padding:10px}
-  .burger span{width:24px;height:1.5px;background:var(--ink);transition:.35s var(--ease)}
-  body.open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-  body.open .burger span:nth-child(2){opacity:0}
-  body.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-
-  .drawer{position:fixed;inset:0 auto 0 0;width:min(86vw,380px);background:var(--white);z-index:120;transform:translateX(-100%);transition:transform .5s var(--ease),visibility .5s;display:flex;flex-direction:column;padding:138px 30px 38px;visibility:hidden;overflow-y:auto}
-  body.open .drawer{transform:none;visibility:visible}
-  body.open header{z-index:130}
-  body.open{overflow:hidden}
-  .drawer a{font-family:var(--serif);font-size:1.4rem;font-weight:300;padding:13px 0;border-bottom:1px solid var(--line)}
-  .scrim{position:fixed;inset:0;background:rgba(20,20,18,.45);z-index:110;opacity:0;visibility:hidden;transition:.4s}
-  body.open .scrim{opacity:1;visibility:visible}
-
-  /* KAPAK */
-  .hero{position:relative;height:calc(100vh - 170px);min-height:560px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,13,.72),transparent 55%)}
-  .hero .inner{position:relative;z-index:2;width:100%;padding-bottom:56px;text-align:center}
-  .hero .label{color:rgba(255,255,255,.88)}
-  .hero h1{font-size:clamp(2.4rem,4.8vw,4.2rem);margin:12px 0 28px}
-
-  /* DÜĞMELER */
-  .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:500;padding:18px 38px;transition:background .35s,color .35s,border-color .35s;border:1px solid transparent}
-  .pill-light{background:#fff;color:var(--ink)}
-  .pill-light:hover{background:transparent;color:#fff;border-color:#fff}
-  .pill-dark{background:var(--green);color:#fff}
-  .pill-dark:hover{background:var(--ink)}
-  .pill-ghost{border-color:var(--ink)}
-  .pill-ghost:hover{background:var(--ink);color:#fff}
-  .tlink{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:5px;transition:color .3s}
-  .tlink:hover{color:var(--gold)}
-
-  section{padding:clamp(72px,8.5vw,128px) 0}
-  .sec-top{position:relative;text-align:center;margin-bottom:48px}
-  .sec-top h2,.cert h2,.insta h2{font-size:clamp(2rem,3.4vw,3rem)}
-  .rail-nav{position:absolute;right:0;bottom:0;display:flex;gap:8px}
-  .rail-nav button{width:46px;height:46px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;font-size:1rem;transition:.3s var(--ease)}
-  .rail-nav button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
-  .rail::-webkit-scrollbar{display:none}
-
-  /* KATEGORİLER */
-  .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
-  .col-card .ci{aspect-ratio:3/4;overflow:hidden;background:var(--paper)}
-  .col-card .ci img,.pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-  .col-card:hover .ci img,.pcard:hover .pimg img{transform:scale(1.04)}
-  .col-card h3{margin-top:18px;text-align:center;font-size:1.25rem}
-
-  /* FELSEFE: fotoğraf ve metin yan yana */
-  .manifesto{background:var(--paper);padding:0}
-  .split{display:grid;grid-template-columns:1fr 1fr;align-items:center}
-  .split .photo{height:100%;min-height:680px;position:relative;overflow:hidden}
-  .split .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .split .txt{max-width:600px;padding:72px 44px;margin:0 auto}
-  .manifesto h2{font-size:clamp(2.1rem,3.7vw,3.4rem);margin-bottom:28px}
-  .manifesto h2 em{font-style:italic;color:var(--gold)}
-  .manifesto p{font-size:1.06rem;color:var(--soft);margin-bottom:16px}
-  .manifesto .tlink{display:inline-block;margin-top:18px}
-
-  /* ÜRÜNLER */
-  .pcard{flex:0 0 calc((100% - 60px)/4);scroll-snap-align:start}
-  .pcard .pimg{position:relative;aspect-ratio:4/5;background:var(--paper);overflow:hidden}
-  .pcard .tag{position:absolute;z-index:1;top:14px;left:14px;font-size:.74rem;font-weight:500;background:var(--white);padding:4px 11px}
-  .pcard .pmeta{padding:18px 2px 0;text-align:center}
-  .pcard .pname{font-family:var(--serif);font-size:1.25rem;line-height:1.25}
-  .pcard .ayar{font-size:.86rem;color:var(--soft);margin:4px 0 8px}
-  .pcard .price{font-size:.86rem;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-
-  /* HİZMETLER */
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .svc{padding:52px 40px;text-align:center}
-  .svc + .svc{border-left:1px solid var(--line)}
-  .svc h3{font-size:1.6rem;margin-bottom:12px}
-  .svc p{color:var(--soft);max-width:300px;margin:0 auto 24px}
-
-  /* SERTİFİKA */
-  .cert{background:var(--green);color:#fff;text-align:center}
-  .cert .box{max-width:900px;margin:0 auto}
-  .cert p{color:#D5DAD5;max-width:620px;margin:22px auto 0}
-  .cert .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 20px;margin-top:54px}
-  .cert .n{font-family:var(--serif);font-size:3rem;font-weight:300;line-height:1.1}
-  .cert .l{font-size:.88rem;color:#D5DAD5;margin-top:6px}
-
-  /* İLETİŞİM */
-  .c-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
-  .c-row{padding:22px 0;border-bottom:1px solid var(--line)}
-  .c-row:first-child{padding-top:0}
-  .c-row .k{font-family:var(--serif);font-size:1.2rem;margin-bottom:4px}
-  .c-row .v{color:var(--soft)}
-  .c-row .v a{display:inline-block;padding:3px 0}
-  .c-row .v a:hover{color:var(--gold)}
-  .map{overflow:hidden;background:var(--paper);min-height:460px}
-  .map iframe{display:block;width:100%;height:100%;min-height:460px;border:0;filter:grayscale(.5)}
-
-  /* INSTAGRAM */
-  .insta{background:var(--paper);text-align:center}
-  .insta h2{margin-bottom:26px}
-  .insta h2 a:hover{color:var(--gold)}
-  .ig-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:48px}
-  .ig-row .t{aspect-ratio:1/1;overflow:hidden}
-  .ig-row .t img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
-  .ig-row .t:hover img{opacity:.82}
-
-  /* ALT BİLGİ */
-  footer{padding-top:80px}
-  .news{text-align:center;max-width:560px;margin:0 auto 72px}
-  .news h3{font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:300;margin-bottom:26px;text-wrap:balance}
-  .f-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:44px;padding:56px 0;border-top:1px solid var(--line)}
-  .f-brand img{height:84px;width:auto;margin-bottom:14px}
-  .f-brand p{max-width:290px;font-size:.94rem;color:var(--soft)}
-  .f-soc{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-size:.92rem}
-  .f-soc a{padding:6px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-  .f-soc a:hover{color:var(--gold)}
-  .f-col h4{font-family:var(--serif);font-size:1.15rem;font-weight:400;margin-bottom:14px}
-  .f-col ul{list-style:none}
-  .f-col li{font-size:.94rem;color:var(--soft);padding:5px 0}
-  .f-col a:hover{color:var(--ink)}
-  .f-bot{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:24px 0 34px;border-top:1px solid var(--line);font-size:.84rem;color:var(--faint)}
-  .f-bot .legal{display:flex;flex-wrap:wrap;gap:6px 20px}
-  .f-bot .legal a:hover{color:var(--ink)}
-
-  /* FOTOĞRAF ODAKLARI: kırpmada yüz ve takılar kadrajda kalsın */
-  img[src$="arkaplan.jpg"]{object-position:80% 50%}
-  img[src$="hakkimizda.jpg"]{object-position:50% 25%}
-
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-
-  /* TABLET VE TELEFON */
-  @media(max-width:1000px){
-    html{scroll-padding-top:80px}
-    .wrap{padding:0 24px}
-    .menu,.nav-link span,.nav-link.desk{display:none}
-    .burger{display:flex}
-    .nav{padding-top:6px;padding-bottom:6px}
-    .logo img,header.shrink .logo img{height:64px}
-    .hero{height:auto;min-height:0;flex-direction:column;align-items:stretch;background:var(--ink)}
-    .hero img{position:static;height:auto;aspect-ratio:16/9}
-    .hero::after{display:none}
-    .hero .inner{padding-top:34px;padding-bottom:46px}
-    .cols{grid-template-columns:1fr 1fr}
-    .col-card:last-child{grid-column:1/-1}
-    .col-card:last-child .ci{aspect-ratio:16/9}
-    .pcard{flex-basis:calc((100% - 40px)/3)}
-    .split .photo{min-height:560px}
-    .split .txt{padding:48px 32px}
-    .svc{padding:40px 20px}
-    .c-grid{grid-template-columns:1fr;gap:36px}
-    .map,.map iframe{min-height:360px}
-    .ig-row{grid-template-columns:repeat(3,1fr)}
-    .f-top{grid-template-columns:1fr 1fr}
-  }
-  @media(max-width:640px){
-    .wrap{padding:0 18px}
-    section{padding:68px 0}
-    .ann{font-size:.72rem;padding:8px 10px}
-    .hero img{aspect-ratio:4/3}
-    .sec-top{margin-bottom:32px}
-    .rail-nav{position:static;justify-content:center;margin-top:18px}
-    .cols{gap:24px 12px}
-    .col-card h3{margin-top:12px}
-    .rail{gap:12px}
-    .pcard{flex-basis:calc((100% - 12px)/2)}
-    .pcard .pimg{aspect-ratio:3/4}
-    .pcard .tag{top:10px;left:10px}
-    .manifesto{padding:0}
-    .split{grid-template-columns:1fr}
-    .split .photo{min-height:0;height:auto;aspect-ratio:4/5}
-    .split .txt{padding:48px 18px 60px;text-align:center}
-    .svc-grid{grid-template-columns:1fr}
-    .svc{padding:36px 12px}
-    .svc + .svc{border-left:0;border-top:1px solid var(--line)}
-    .cert .stats{grid-template-columns:1fr 1fr}
-    .map,.map iframe{min-height:300px}
-    .ig-row{gap:6px}
-    .f-brand{grid-column:1/-1}
-    .f-top{gap:36px 20px}
-  }
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html,.rail{scroll-behavior:auto}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:22px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#171715;background:#fff;-webkit-text-size-adjust:100%}
+main{max-width:560px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:22px 20px 36px;display:flex;flex-direction:column;gap:18px}
+section{display:flex;flex-direction:column;gap:18px;flex:1}
+h1{font-size:32px;line-height:1.2;font-weight:700;outline:none}
+p{color:#44443f}
+button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:84px;padding:16px 20px;font:inherit;font-size:26px;font-weight:700;line-height:1.2;border-radius:16px;border:3px solid #2C3B35;background:#fff;color:#2C3B35;cursor:pointer;text-align:center;text-decoration:none;touch-action:manipulation}
+button:active,.btn:active{background:#e7ece9}
+.ana{background:#2C3B35;color:#fff}
+.ana:active{background:#1c2723}
+.dev{min-height:150px;font-size:32px}
+.geri{width:auto;align-self:flex-start;min-height:56px;font-size:22px;padding:8px 22px;border-width:2px;border-color:#8b8b84;color:#171715}
+.kirmizi{border-color:#a3261c;color:#a3261c}
+.logo{width:150px;margin:14px auto 10px;display:block}
+.foto{width:100%;max-height:52vh;object-fit:contain;border-radius:12px;background:#f1efe9}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+input[type=file]:focus-visible+.btn,button:focus-visible{outline:4px solid #c08a2b;outline-offset:3px}
+label.yazi{display:block;font-weight:600}
+.kutu{width:100%;margin-top:8px;font:inherit;font-size:24px;padding:16px;border:2px solid #8b8b84;border-radius:12px}
+.hata{background:#fbe9e7;border:2px solid #a3261c;border-radius:12px;padding:16px;color:#6d150d}
+.urun{border-top:2px solid #dcd9d0;padding-top:18px;display:grid;grid-template-columns:120px 1fr;gap:14px 16px;align-items:center}
+.urun img{width:120px;height:120px;object-fit:cover;border-radius:10px;background:#f1efe9}
+.urun button{grid-column:1/-1;min-height:66px;font-size:23px}
+.urun.yok img{opacity:.45}
+.orta{justify-content:center;text-align:center}
+.tik{font-size:90px;line-height:1;color:#2C3B35}
+.don{width:70px;height:70px;margin:0 auto;border:7px solid #dcd9d0;border-top-color:#2C3B35;border-radius:50%;animation:d 1s linear infinite}
+@keyframes d{to{transform:rotate(1turn)}}
+ol{padding-left:28px;display:grid;gap:10px;font-size:19px}
 </style>
 </head>
 <body>
-
-<div class="ann">Sertifikalı Altın · Ömür Boyu Güven · 1995'ten Beri Turgutlu</div>
-
-<header id="hdr">
-  <div class="wrap nav">
-    <div class="nav-left">
-      <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-      <a class="nav-link desk" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.400 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.400"/></svg><span>Mağazamız</span></a>
-    </div>
-    <a href="#top" class="logo"><img src="https://tuna-gold.com/logo.png" alt="Tuna Gold"></a>
-    <div class="nav-right">
-      <a class="nav-link" href="tel:+902363120940" aria-label="Bizi arayın: 0236 312 09 40"><span>0236 312 09 40</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3.500l1.500 5-2.200 1.600a12 12 0 0 0 5.600 5.600L16 13l5 1.500V18a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></a>
-    </div>
-  </div>
-  <ul class="menu">
-    <li><a href="https://tuna-gold.com/collections.html">Tümü</a></li>
-    <li><a href="https://tuna-gold.com/collections.html?cat=yuzuk">Yüzükler</a></li>
-    <li><a href="https://tuna-gold.com/collections.html?cat=kolye">Kolyeler</a></li>
-    <li><a href="https://tuna-gold.com/collections.html?cat=kupe">Küpeler</a></li>
-    <li><a href="https://tuna-gold.com/collections.html?cat=bilezik">Bilezikler</a></li>
-    <li><a href="#about">Hakkımızda</a></li>
-    <li><a href="#contact">İletişim</a></li>
-  </ul>
-</header>
-
-<div class="scrim" id="scrim"></div>
-<nav class="drawer" id="drawer">
-  <a href="https://tuna-gold.com/collections.html">Tümü</a>
-  <a href="https://tuna-gold.com/collections.html?cat=yuzuk">Yüzükler</a>
-  <a href="https://tuna-gold.com/collections.html?cat=kolye">Kolyeler</a>
-  <a href="https://tuna-gold.com/collections.html?cat=kupe">Küpeler</a>
-  <a href="https://tuna-gold.com/collections.html?cat=bilezik">Bilezikler</a>
-  <a href="#about">Hakkımızda</a>
-  <a href="#contact">İletişim</a>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="top" style="padding:0">
-  <img src="https://tuna-gold.com/arkaplan.jpg" alt="Tuna Gold Koleksiyonu">
-  <div class="wrap inner reveal">
-    <span class="label">Turgutlu · Manisa · Est. 1995</span>
-    <h1>Her güne eşlik eden altın</h1>
-    <a class="pill pill-light" href="https://tuna-gold.com/collections.html">Keşfet</a>
-  </div>
-</section>
-
-<!-- COLLECTIONS -->
-<section id="kategoriler">
-  <div class="wrap">
-    <div class="sec-top reveal">
-      <h2>Koleksiyonlar</h2>
-    </div>
-    <div class="cols">
-      <a class="col-card reveal" href="https://tuna-gold.com/collections.html?cat=yuzuk">
-        <div class="ci"><img src="https://tuna-gold.com/yuzuk.jpg" alt="Yüzükler" loading="lazy"></div>
-        <h3>Yüzükler</h3>
-      </a>
-      <a class="col-card reveal" href="https://tuna-gold.com/collections.html?cat=kolye">
-        <div class="ci"><img src="https://tuna-gold.com/kolye.jpg" alt="Kolyeler" loading="lazy"></div>
-        <h3>Kolyeler</h3>
-      </a>
-      <a class="col-card reveal" href="https://tuna-gold.com/collections.html?cat=kupe">
-        <div class="ci"><img src="https://tuna-gold.com/kupe.jpg" alt="Küpeler" loading="lazy"></div>
-        <h3>Küpeler</h3>
-      </a>
-      <a class="col-card reveal" href="https://tuna-gold.com/collections.html?cat=bilezik">
-        <div class="ci"><img src="https://tuna-gold.com/bilezik.jpg" alt="Bilezikler" loading="lazy"></div>
-        <h3>Bilezikler</h3>
-      </a>
-      <a class="col-card reveal" href="https://tuna-gold.com/collections.html">
-        <div class="ci"><img src="https://tuna-gold.com/arkaplan.jpg" alt="Düğün Koleksiyonu" loading="lazy"></div>
-        <h3>Düğün Koleksiyonu</h3>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- MANIFESTO -->
-<section class="manifesto" id="about">
-  <div class="split">
-    <div class="photo"><img src="https://tuna-gold.com/hakkimizda.jpg" alt="Tuna Gold mağazası, Turgutlu" loading="lazy"></div>
-    <div class="txt reveal">
-      <h2>Altın, sadece özel günlerin değil; <em>her günün</em> bir parçası</h2>
-      <p>Bir takı çekmecede saklanmak için değil, hayatın içinde taşınmak için yapılır. Sıradan bir günü özel kılan, kendine iyi hissettiren bir detay olmalı.</p>
-      <p>1995'ten bu yana Turgutlu'da, geleneksel Anadolu ustalığını modern zarafetle buluşturuyoruz. Her parça, takanın hikâyesine eşlik etsin diye titizlikle işleniyor.</p>
-      <a class="tlink" href="#contact">Mağazamızı ziyaret edin</a>
-    </div>
-  </div>
-</section>
-
-<!-- PRODUCTS -->
-<section>
-  <div class="wrap">
-    <div class="sec-top reveal">
-      <h2>Öne çıkanlar</h2>
-      <div class="rail-nav"><button data-rail="prods" data-dir="-1" aria-label="Önceki">←</button><button data-rail="prods" data-dir="1" aria-label="Sonraki">→</button></div>
-    </div>
-    <div class="rail" id="prods">
-      <a class="pcard reveal" href="https://tuna-gold.com/collections.html">
-        <div class="pimg"><span class="tag">Yeni</span><img src="https://tuna-gold.com/yuzuk.jpg" alt="Yüzük" loading="lazy"></div>
-        <div class="pmeta"><div class="pname">Altın Yüzük</div><div class="ayar">14 Ayar · Altın</div><div class="price">Fiyat için sor</div></div>
-      </a>
-      <a class="pcard reveal" href="https://tuna-gold.com/collections.html">
-        <div class="pimg"><img src="https://tuna-gold.com/bilezik.jpg" alt="Bilezik" loading="lazy"></div>
-        <div class="pmeta"><div class="pname">Altın Bilezik</div><div class="ayar">22 Ayar · Altın</div><div class="price">Fiyat için sor</div></div>
-      </a>
-      <a class="pcard reveal" href="https://tuna-gold.com/collections.html">
-        <div class="pimg"><span class="tag">Çok satan</span><img src="https://tuna-gold.com/kolye.jpg" alt="Kolye" loading="lazy"></div>
-        <div class="pmeta"><div class="pname">Altın Kolye</div><div class="ayar">18 Ayar · Altın</div><div class="price">Fiyat için sor</div></div>
-      </a>
-      <a class="pcard reveal" href="https://tuna-gold.com/collections.html">
-        <div class="pimg"><img src="https://tuna-gold.com/kupe.jpg" alt="Küpe" loading="lazy"></div>
-        <div class="pmeta"><div class="pname">Altın Küpe</div><div class="ayar">14 Ayar · Altın</div><div class="price">Fiyat için sor</div></div>
-      </a>
-      <a class="pcard reveal" href="https://tuna-gold.com/collections.html">
-        <div class="pimg"><img src="https://tuna-gold.com/bilezik.jpg" alt="Bilezik" loading="lazy"></div>
-        <div class="pmeta"><div class="pname">Altın Bilezik</div><div class="ayar">22 Ayar · Altın</div><div class="price">Fiyat için sor</div></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="hizmetler">
-  <div class="wrap">
-    <div class="sec-top reveal"><h2>Size nasıl yardımcı olabiliriz?</h2></div>
-    <div class="svc-grid">
-      <div class="svc reveal">
-        <h3>Mağazamız</h3><p>Turgutlu'daki mağazamızda koleksiyonu yakından görün, deneyin.</p><a class="tlink" href="#contact">Ziyaret Et</a>
-      </div>
-      <div class="svc reveal">
-        <h3>Kişiye Özel Tasarım</h3><p>Hayalinizdeki parçayı birlikte tasarlayalım, size özel üretelim.</p><a class="tlink" href="https://wa.me/905337144284?text=Merhaba%2C%20ki%C5%9Fiye%20%C3%B6zel%20tasar%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Danışmanlık Al</a>
-      </div>
-      <div class="svc reveal">
-        <h3>Tamir &amp; Bakım</h3><p>Değerli takılarınızın bakım ve onarımını usta ellere emanet edin.</p><a class="tlink" href="https://wa.me/905337144284?text=Merhaba%2C%20tamir%20ve%20bak%C4%B1m%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bilgi Al</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFICATE -->
-<section class="cert">
-  <div class="wrap">
-    <div class="box reveal">
-      <h2>Sertifikalı altın, ömür boyu güven</h2>
-      <p>Tüm altın takılarımız sertifikası ile teslim edilir. 14, 18 ve 22 ayar seçeneklerinde, her parça titizlikle kontrol edilir. 1995'ten bu yana Turgutlu'da binlerce müşterinin güvendiği adresiyiz.</p>
-      <div class="stats">
-        <div><div class="n">30+</div><div class="l">Yıl Deneyim</div></div>
-        <div><div class="n">8K+</div><div class="l">Mutlu Müşteri</div></div>
-        <div><div class="n">%100</div><div class="l">Sertifikalı Altın</div></div>
-        <div><div class="n">1.200+</div><div class="l">Özgün Tasarım</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <div class="sec-top reveal"><h2>Bize ulaşın</h2></div>
-    <div class="c-grid">
-      <div class="reveal">
-        <div class="c-row"><div class="k">Adres</div><div class="v">Altay Mah. Eczane Sok. No:26<br>Turgutlu, Manisa 45400</div></div>
-        <div class="c-row"><div class="k">Çalışma Saatleri</div><div class="v">Hafta içi 09:00 – 19:00<br>Cumartesi 10:00 – 17:00</div></div>
-        <div class="c-row"><div class="k">Telefon</div><div class="v"><a href="tel:+902363120940">0236 312 09 40</a><br><a href="tel:+905337144284">0533 714 42 84</a><br><a href="tel:+905559855374">0555 985 53 74</a></div></div>
-        <div class="c-row"><div class="k">WhatsApp</div><div class="v"><a href="https://wa.me/905337144284?text=Merhaba%2C%20tak%C4%B1lar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">0533 714 42 84</a></div></div>
-      </div>
-      <div class="map reveal">
-        <iframe src="https://maps.google.com/maps?width=100%25&height=450&hl=tr&q=Tuna+Gold,+Altay,+Eczane+Sk.+No:26,+45400+Turgutlu/Manisa+(Tuna+Gold)&t=&z=19&ie=UTF8&iwloc=B&output=embed" loading="lazy" title="Tuna Gold Konum"></iframe>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INSTAGRAM -->
-<section class="insta">
-  <div class="wrap">
-    <h2><a href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener">@tuna_gold</a></h2>
-    <a class="pill pill-ghost" href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener">Instagram'da Takip Et</a>
-    <div class="ig-row reveal">
-      <a class="t" href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener"><img src="https://tuna-gold.com/yuzuk.jpg" alt="Yüzük" loading="lazy"></a>
-      <a class="t" href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener"><img src="https://tuna-gold.com/kolye.jpg" alt="Kolye" loading="lazy"></a>
-      <a class="t" href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener"><img src="https://tuna-gold.com/kupe.jpg" alt="Küpe" loading="lazy"></a>
-      <a class="t" href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener"><img src="https://tuna-gold.com/bilezik.jpg" alt="Bilezik" loading="lazy"></a>
-      <a class="t" href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener"><img src="https://tuna-gold.com/hakkimizda.jpg" alt="Tuna Gold" loading="lazy"></a>
-      <a class="t" href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener"><img src="https://tuna-gold.com/arkaplan.jpg" alt="Tuna Gold" loading="lazy"></a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="news reveal">
-      <h3>Yeni koleksiyon ve kampanyalardan ilk siz haberdar olun</h3>
-      <a class="pill pill-dark" href="https://wa.me/905337144284?text=Merhaba%2C%20yeni%20koleksiyon%20ve%20kampanyalardan%20haberdar%20olmak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan Yaz</a>
-    </div>
-    <div class="f-top">
-      <div class="f-brand">
-        <img src="https://tuna-gold.com/logo.png" alt="Tuna Gold">
-        <p>1995'ten bu yana Turgutlu'dan; geleneksel ustalık ve modern zarafetin buluştuğu adres.</p>
-        <div class="f-soc">
-          <a href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
-          <a href="https://www.facebook.com/profile.php?id=61553205606111" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
-          <a href="https://wa.me/905337144284" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
-        </div>
-      </div>
-      <div class="f-col"><h4>Koleksiyonlar</h4><ul>
-        <li><a href="https://tuna-gold.com/collections.html?cat=yuzuk">Yüzükler</a></li>
-        <li><a href="https://tuna-gold.com/collections.html?cat=kolye">Kolyeler</a></li>
-        <li><a href="https://tuna-gold.com/collections.html?cat=kupe">Küpeler</a></li>
-        <li><a href="https://tuna-gold.com/collections.html?cat=bilezik">Bilezikler</a></li>
-        <li><a href="https://tuna-gold.com/collections.html">Düğün Koleksiyonu</a></li>
-      </ul></div>
-      <div class="f-col"><h4>Kurumsal</h4><ul>
-        <li><a href="#about">Hakkımızda</a></li>
-        <li><a href="#contact">İletişim</a></li>
-        <li><a href="#hizmetler">Kişiye Özel Tasarım</a></li>
-        <li><a href="#hizmetler">Tamir &amp; Bakım</a></li>
-      </ul></div>
-      <div class="f-col"><h4>İletişim</h4><ul>
-        <li class="sub">Altay Mah. Eczane Sok. No:26<br>Turgutlu, Manisa 45400</li>
-        <li><a href="tel:+902363120940">0236 312 09 40</a></li>
-        <li><a href="tel:+905337144284">0533 714 42 84</a></li>
-        <li class="sub">Hafta içi 09:00 – 19:00 · Cmt 10:00 – 17:00</li>
-      </ul></div>
-    </div>
-    <div class="f-bot">
-      <p>© 2026 Tuna Gold Kuyumculuk. Tüm Hakları Saklıdır.</p>
-      <div class="legal"><a href="#">KVKK</a><a href="#">Gizlilik Politikası</a><a href="#">Çerez Politikası</a></div>
-    </div>
-  </div>
-</footer>
-
+<main id="m"></main>
 <script>
-  const hdr=document.getElementById('hdr');
-  const onScroll=()=>hdr.classList.toggle('shrink',window.scrollY>40);
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+(()=>{
+const DEPO='blgns/tunagold',DAL='main',ANAHTAR='tg_anahtar';
+const API='https://api.github.com/repos/'+DEPO;
+const KAT=[['yuzuk','Yüzük'],['kolye','Kolye'],['kupe','Küpe'],['bilezik','Bilezik']];
+const KADI=Object.fromEntries(KAT);
+const m=document.getElementById('m');
+let taslak=null,mesgul=false,ekran='';
 
-  const burger=document.getElementById('burger'),scrim=document.getElementById('scrim'),drawer=document.getElementById('drawer');
-  const setMenu=on=>{document.body.classList.toggle('open',on);burger.setAttribute('aria-expanded',on);};
-  const close=()=>setMenu(false);
-  burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('open')));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-  window.matchMedia('(min-width:1001px)').addEventListener('change',close);
-  scrim.addEventListener('click',close);
-  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+const oku=()=>{try{return localStorage.getItem(ANAHTAR)||'';}catch{return '';}};
+const el=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c.filter(Boolean));return e;};
+const dugme=(t,f,c='')=>el('button',{type:'button',className:c,onclick:f,textContent:t});
+const adi=u=>u.ad||`${u.ayar} Ayar Altın ${KADI[u.kategori]}`;
 
-  document.querySelectorAll('.rail-nav button').forEach(b=>{
-    b.addEventListener('click',()=>{
-      const rail=document.getElementById(b.dataset.rail);
-      const card=rail.querySelector('.pcard');
-      const step=card?card.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||20):300;
-      rail.scrollBy({left:step*parseInt(b.dataset.dir),behavior:'smooth'});
-    });
+class Sorun extends Error{}
+async function gh(yol,sec={}){
+  let r;
+  try{r=await fetch(API+yol,{cache:'no-store',...sec,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+(sec.key||oku())}});}
+  catch{throw new Sorun('İnternet bağlantısı yok gibi görünüyor. İnternetinizi kontrol edip tekrar deneyin.');}
+  if(r.ok)return r.json();
+  const e=new Sorun(r.status===401||r.status===403||r.status===404
+    ?'Site bağlantısının süresi dolmuş olabilir. Lütfen siteyi kuran kişiye haber verin.'
+    :'Bir sorun oldu. Biraz bekleyip tekrar deneyin.');
+  e.kod=r.status;throw e;
+}
+const b64=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o);};
+const coz=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function listeAl(){
+  const d=await gh(`/contents/urunler.json?ref=${DAL}`);
+  return {sha:d.sha,liste:JSON.parse(coz(d.content))};
+}
+// Listeyi güncel haliyle alıp değiştirir; aynı anda başka kayıt olduysa yeniden dener
+async function listeYaz(degistir,mesaj){
+  for(let i=0;;i++){
+    const {sha,liste}=await listeAl();
+    const yeni=degistir(liste);
+    try{await gh('/contents/urunler.json',{method:'PUT',body:JSON.stringify({message:mesaj,branch:DAL,sha,content:b64(JSON.stringify(yeni,null,1)+'\n')})});return yeni;}
+    catch(e){if(e.kod!==409||i>=3)throw e;await new Promise(r=>setTimeout(r,900*(i+1)));}
+  }
+}
+function kucult(dosya){
+  return new Promise((ok,no)=>{
+    const u=URL.createObjectURL(dosya),i=new Image();
+    i.onload=()=>{
+      const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');
+      c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));
+    };
+    i.onerror=()=>{URL.revokeObjectURL(u);no(new Sorun('Bu fotoğraf açılamadı. Lütfen başka bir fotoğraf seçin.'));};
+    i.src=u;
   });
+}
 
-  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const E={
+  kurulum(hata){
+    const k=el('input',{className:'kutu',type:'password',autocomplete:'off',id:'k'});
+    const b=dugme('Bağlan',async()=>{
+      const key=k.value.trim();if(!key)return k.focus();
+      b.disabled=true;b.textContent='Kontrol ediliyor';
+      try{
+        await gh('/git/blobs',{method:'POST',key,body:JSON.stringify({content:'kontrol',encoding:'utf-8'})});
+        await gh(`/contents/urunler.json?ref=${DAL}`,{key});
+        localStorage.setItem(ANAHTAR,key);git('ana',{yerine:true});
+      }catch(e){E_goster('kurulum',e.kod?'Anahtar çalışmadı. Yalnızca "tunagold" deposu seçili ve Contents izni "Read and write" olmalı.':e.message);}
+    },'ana');
+    return [baslik('İlk kurulum'),el('p',{textContent:'Bu ekranı siteyi kuran kişi bir kez doldurur.'}),hataKutu(hata),
+      el('ol',{},...['Bu sayfayı önce telefonun ana ekranına ekleyin ve oradan açın.','GitHub anahtarını aşağıya yapıştırın.'].map(t=>el('li',{textContent:t}))),
+      el('label',{className:'yazi',htmlFor:'k'},'GitHub anahtarı',k),b];
+  },
+  ana(){
+    taslak=null;
+    return [el('img',{className:'logo',src:'icon-512.png',alt:'Tuna Gold'}),dugme('Yeni Ürün Ekle',()=>{taslak={};git('foto');},'ana dev'),dugme('Ürünlerim',()=>git('liste'),'dev')];
+  },
+  foto(hata){
+    const s=el('input',{type:'file',accept:'image/*',id:'f'});
+    s.onchange=async()=>{
+      if(!s.files[0])return;
+      try{taslak.foto=await kucult(s.files[0]);taslak.id=null;E_goster('foto');}catch(e){E_goster('foto',e.message);}
+    };
+    const sec=el('label',{className:'btn'+(taslak.foto?'':' ana dev'),htmlFor:'f',textContent:taslak.foto?'Başka Fotoğraf Seç':'Fotoğraf Çek veya Seç'});
+    return [geri(),baslik(taslak.foto?'Fotoğraf güzel mi?':'Ürünün fotoğrafı'),hataKutu(hata),
+      taslak.foto&&el('img',{className:'foto',src:taslak.foto,alt:'Seçtiğiniz fotoğraf'}),
+      taslak.foto&&dugme('Evet, Devam Et',()=>git('kategori'),'ana'),s,sec];
+  },
+  kategori(){return [geri(),baslik('Bu ürün nedir?'),...KAT.map(([k,a])=>dugme(a,()=>{taslak.kategori=k;git('ayar');}))];},
+  ayar(){return [geri(),baslik('Kaç ayar?'),...[14,18,22].map(a=>dugme(a+' Ayar',()=>{taslak.ayar=a;git('son');}))];},
+  son(hata){
+    const k=el('input',{className:'kutu',type:'text',maxLength:60,id:'a',value:taslak.ad||'',oninput:()=>{taslak.ad=k.value.trim();b.textContent=adi(taslak);}});
+    const b=baslik(adi(taslak));
+    return [geri(),b,hataKutu(hata),el('img',{className:'foto',src:taslak.foto,alt:adi(taslak)}),
+      dugme(hata?'Tekrar Dene':'Siteye Koy',yayinla,'ana dev'),
+      el('label',{className:'yazi',htmlFor:'a'},'İsterseniz ürüne ad yazın',k)];
+  },
+  bekle(t){return [el('div',{className:'don'}),baslik(t||'Lütfen bekleyin')];},
+  tamam(){return [el('div',{className:'tik',textContent:'✓'}),baslik('Tamam, ürün eklendi'),el('p',{textContent:'Birkaç dakika içinde sitede görünür.'}),dugme('Bir Ürün Daha Ekle',()=>{taslak={};git('foto');},'ana'),dugme('Bitti',()=>git('ana'))];},
+  liste(){
+    const y=el('div',{style:'display:grid;gap:18px'},el('div',{className:'don'}));
+    listeAl().then(({liste})=>listeCiz(y,liste)).catch(e=>y.replaceChildren(hataKutu(e.message),dugme('Tekrar Dene',()=>E_goster('liste'))));
+    return [geri(),baslik('Ürünlerim'),y];
+  },
+};
+let secili=null;
+E.sor=hata=>[geri(),baslik('Bu ürün siteden kalksın mı?'),hataKutu(hata),el('img',{className:'foto',src:yolla(secili),alt:adi(secili)}),el('p',{textContent:adi(secili)}),
+  dugme('Hayır, Kalsın',()=>history.back(),'ana'),dugme('Evet, Kaldır',()=>gizle(secili,true),'kirmizi')];
+const yolla=u=>'../'+u.foto;
+
+function listeCiz(y,liste){
+  const satir=u=>{
+    const i=el('img',{src:yolla(u),alt:'',loading:'lazy'});
+    // Yeni eklenen fotoğraf siteye henüz ulaşmadıysa doğrudan depodan al
+    i.onerror=()=>{i.onerror=null;gh(`/contents/${u.foto}?ref=${DAL}`).then(d=>{if(d.content)i.src='data:image/jpeg;base64,'+d.content.replace(/\s/g,'');}).catch(()=>{});};
+    return el('div',{className:'urun'+(u.gizli?' yok':'')},i,el('div',{textContent:adi(u)}),
+      u.gizli?dugme('Siteye Geri Koy',()=>gizle(u,false)):dugme('Kaldır',()=>{secili=u;git('sor');},'kirmizi'));
+  };
+  const v=liste.filter(u=>!u.gizli),g=liste.filter(u=>u.gizli);
+  y.replaceChildren(...(v.length?v.map(satir):[el('p',{textContent:'Sitede henüz ürün yok.'})]),...(g.length?[el('h1',{textContent:'Kaldırdıklarım'}),...g.map(satir)]:[]));
+}
+async function yayinla(){
+  if(mesgul)return;mesgul=true;E_goster('bekle','Ürün siteye konuyor');
+  try{
+    const t=taslak;
+    if(!t.id){
+      const id=Date.now().toString(36);
+      await gh(`/contents/urunler/${id}.jpg`,{method:'PUT',body:JSON.stringify({message:'Ürün fotoğrafı',branch:DAL,content:t.foto.split(',')[1]})});
+      t.id=id;
+    }
+    const u={id:t.id,kategori:t.kategori,ayar:t.ayar,foto:`urunler/${t.id}.jpg`};if(t.ad)u.ad=t.ad;
+    await listeYaz(l=>[u,...l.filter(x=>x.id!==u.id)],'Ürün eklendi: '+adi(u));
+    mesgul=false;taslak=null;git('tamam',{yerine:true});
+  }catch(e){mesgul=false;E_goster('son',mesajla(e));}
+}
+async function gizle(u,g){
+  if(mesgul)return;mesgul=true;E_goster('bekle',g?'Ürün kaldırılıyor':'Ürün geri konuyor');
+  try{
+    await listeYaz(l=>l.map(x=>{if(x.id!==u.id)return x;const y={...x};if(g)y.gizli=true;else delete y.gizli;return y;}),(g?'Ürün kaldırıldı: ':'Ürün geri kondu: ')+adi(u));
+    mesgul=false;if(g)history.back();else E_goster('liste');
+  }catch(e){mesgul=false;if(g)E_goster('sor',mesajla(e));else{E_goster('liste');m.querySelector('h1').after(hataKutu(mesajla(e)));}}
+}
+const mesajla=e=>e instanceof Sorun?e.message:'Bir sorun oldu. Biraz bekleyip tekrar deneyin.';
+const baslik=t=>el('h1',{textContent:t,tabIndex:-1});
+const geri=()=>dugme('← Geri',()=>history.back(),'geri');
+const hataKutu=t=>t&&el('div',{className:'hata',role:'alert',textContent:t});
+
+function E_goster(ad,x){
+  ekran=ad;
+  const s=el('section',{className:ad==='bekle'||ad==='tamam'?'orta':''},...E[ad](x));
+  m.replaceChildren(s);scrollTo(0,0);s.querySelector('h1')?.focus({preventScroll:true});
+}
+function git(ad,{yerine}={}){history[yerine?'replaceState':'pushState']({ad},'');E_goster(ad);}
+addEventListener('popstate',e=>{
+  if(mesgul){history.pushState({ad:'bekle'},'');return;}
+  let ad=e.state?.ad||'ana';
+  const gerek={kategori:'foto',ayar:'kategori',son:'ayar'}[ad];
+  if(!oku())ad='kurulum';
+  else if((ad==='foto'||gerek)&&!taslak||ad==='sor'&&!secili||ad==='bekle'||ad==='tamam'||ad==='kurulum')ad='ana';
+  E_goster(ad);
+});
+const ilk=oku()?'ana':'kurulum';history.replaceState({ad:ilk},'');E_goster(ilk);
+})();
 </script>
 </body>
 </html>

@@ -1,611 +1,113 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Koleksiyonlar | Tuna Gold Kuyumculuk — Turgutlu</title>
-  <meta name="description" content="Turgutlu'nun güvenilir altın markası Tuna Gold'un seçkin yüzük, kolye, küpe ve bilezik koleksiyonları. Sertifikalı 14–22 ayar altın takılar.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://tuna-gold.com/collections.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --white:#FFFFFF;
-      --paper:#F7F5F0;
-      --paper-2:#EFEBE2;
-      --ink:#171715;
-      --soft:#6E6E68;
-      --faint:#9A9A93;
-      --line:#ECEAE2;
-      --line-2:#E1DCD1;
-      --green:#2C3B35;
-      --gold:#9C7B43;
-      --sale:#B0533D;
-      --sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      --nav-h:76px;
-      --ease:cubic-bezier(.22,.61,.36,1);
-    }
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{font-family:var(--sans);background:var(--white);color:var(--ink);font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    img{display:block;max-width:100%}
-
-    /* ── ANNOUNCEMENT ── */
-    .ann{background:var(--ink);color:#EDEAE2;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:10px 16px}
-
-    /* ── NAV ── */
-    nav{height:var(--nav-h);background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 44px;position:sticky;top:0;z-index:100;backdrop-filter:blur(18px)}
-    .nl,.nr{flex:1;display:flex;align-items:center;gap:30px}
-    .nr{justify-content:flex-end}
-    .na{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:500;position:relative;padding:6px 0;transition:opacity .25s}
-    .na::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--ink);transition:width .35s var(--ease)}
-    .na:hover::after{width:100%}
-    .na.active::after{width:100%;background:var(--gold)}
-    .logo-wrap{flex:0;padding:0 48px}
-    .logo-img{height:42px;width:auto;display:block;object-fit:contain}
-    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:200}
-    .hamburger span{display:block;width:23px;height:1.5px;background:var(--ink);transition:all .3s var(--ease)}
-    .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
-    .hamburger.open span:nth-child(2){opacity:0}
-    .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-
-    /* ── MOBİL MENÜ ── */
-    .mobile-menu{display:none;position:fixed;inset:0;z-index:150;background:var(--white);flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
-    .mobile-menu.open{opacity:1;pointer-events:all}
-    .mm-link{font-size:1.3rem;font-weight:400;color:var(--ink);padding:15px 40px;width:100%;text-align:center;border-bottom:1px solid var(--line);transition:color .2s;letter-spacing:.02em}
-    .mm-link:hover{color:var(--gold)}
-    .mm-logo{position:absolute;top:22px;left:50%;transform:translateX(-50%);height:40px}
-    .mm-contact{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px}
-    .mm-contact a{font-size:.78rem;color:var(--soft);letter-spacing:.08em}
-
-    /* ── SAYFA BAŞLIĞI ── */
-    .page-hero{background:var(--white);padding:64px 44px 48px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-    .ph-left{max-width:560px}
-    .ph-breadcrumb{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);margin-bottom:18px}
-    .ph-breadcrumb a:hover{color:var(--ink)}
-    .ph-title{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:300;letter-spacing:-.02em;margin-bottom:14px;line-height:1.04}
-    .ph-title em{font-style:italic;color:var(--gold)}
-    .ph-count{font-size:.72rem;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
-    .ph-right{padding-bottom:6px}
-    .sort-wrap{display:flex;align-items:center;gap:12px}
-    .sort-lbl{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
-    .sort-sel{appearance:none;background:var(--white);border:1px solid var(--line-2);border-radius:999px;padding:11px 40px 11px 18px;font-family:inherit;font-size:.78rem;letter-spacing:.04em;color:var(--ink);cursor:pointer;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239A9A93'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;transition:border-color .2s}
-    .sort-sel:focus{border-color:var(--ink)}
-
-    /* ── FİLTRE ŞERİDİ ── */
-    .filter-bar{background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:0 44px;position:sticky;top:var(--nav-h);z-index:90;display:flex;align-items:center;gap:10px}
-    .fb-item{position:relative}
-    .fb-btn{background:none;border:1px solid var(--line-2);border-radius:999px;cursor:pointer;font-family:inherit;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:11px 18px;display:flex;align-items:center;gap:8px;transition:all .25s var(--ease);white-space:nowrap;margin:14px 0}
-    .fb-btn:hover,.fb-btn.open{color:var(--ink);border-color:var(--ink)}
-    .fb-btn .caret{font-size:7px;transition:transform .25s}
-    .fb-btn.open .caret{transform:rotate(180deg)}
-    .fb-active-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:none}
-    .fb-btn.has-filter .fb-active-dot{display:block}
-    .fb-btn.has-filter{border-color:var(--ink);color:var(--ink)}
-    .fb-dropdown{display:none;position:absolute;top:calc(100% - 4px);left:0;background:var(--white);border:1px solid var(--line-2);border-radius:6px;min-width:210px;padding:8px 0;box-shadow:0 16px 44px rgba(0,0,0,.07);z-index:200}
-    .fb-dropdown.open{display:block}
-    .fb-opt{display:flex;align-items:center;gap:12px;padding:11px 20px;cursor:pointer;transition:background .15s}
-    .fb-opt:hover{background:var(--paper)}
-    .fb-opt input[type="checkbox"]{accent-color:var(--ink);width:14px;height:14px;cursor:pointer;flex-shrink:0}
-    .fb-opt-label{font-size:.84rem;color:var(--ink);letter-spacing:.02em;cursor:pointer}
-    .fb-count-lbl{font-size:.66rem;color:var(--faint);margin-left:auto}
-    .fb-clear{background:none;border:none;cursor:pointer;font-family:inherit;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:14px 8px;display:none;transition:color .2s}
-    .fb-clear:hover{color:var(--ink)}
-    .fb-clear.visible{display:block}
-    .fb-result-count{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-left:auto}
-
-    /* ── ÜRÜN ALANI ── */
-    .products-wrap{padding:56px 44px 80px;min-height:60vh;background:var(--white)}
-    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:28px;row-gap:56px}
-    .skeleton-grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:28px;row-gap:56px}
-
-    /* ── ÜRÜN KARTI ── */
-    .product-card{cursor:pointer;color:inherit;display:flex;flex-direction:column;opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-    .product-card.visible{opacity:1;transform:none}
-    .card-visual{aspect-ratio:3/4;background:var(--paper);border-radius:4px;position:relative;overflow:hidden;margin-bottom:16px}
-    .card-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .img-main{z-index:1;transition:opacity .5s var(--ease),transform .8s var(--ease)}
-    .img-alt{z-index:2;opacity:0;transition:opacity .5s var(--ease),transform .8s var(--ease)}
-    .product-card:hover .img-main{opacity:0;transform:scale(1.04)}
-    .product-card:hover .img-alt{opacity:1;transform:scale(1.04)}
-    .card-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-    .cp-ring{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center}
-    .cp-ring svg{opacity:.3}
-    .cp-txt{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);text-align:center;line-height:1.6;padding:0 16px}
-    .card-badge{position:absolute;top:14px;left:14px;z-index:3;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px;border-radius:999px;font-weight:600}
-    .card-badge.new{background:var(--white);color:var(--ink)}
-    .card-badge.best{background:var(--gold);color:#fff}
-    .card-badge.sale{background:var(--sale);color:#fff}
-    .card-cta{position:absolute;bottom:0;left:0;right:0;z-index:4;background:rgba(23,23,21,.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;transform:translateY(100%);transition:transform .32s var(--ease)}
-    .product-card:hover .card-cta{transform:translateY(0)}
-    .card-cta-text{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.92)}
-    .card-info{padding:0 2px;text-align:center}
-    .ci-meta{display:flex;justify-content:center;gap:14px;align-items:center;margin-bottom:6px}
-    .ci-karat{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-    .ci-weight{font-size:.66rem;color:var(--faint)}
-    .ci-name{font-size:1.02rem;font-weight:500;color:var(--ink);margin-bottom:10px;transition:color .2s}
-    .product-card:hover .ci-name{color:var(--soft)}
-    .ci-footer{display:flex;align-items:center;justify-content:center;gap:14px}
-    .ci-price{font-size:1.05rem;font-weight:500;color:var(--ink)}
-    .ci-price sup{font-size:.66rem;color:var(--faint);vertical-align:super;font-weight:400;margin-right:1px}
-    .ci-price.no-price{font-size:.78rem;color:var(--soft);letter-spacing:.04em;font-weight:400}
-    .ci-wa{width:30px;height:30px;border:1px solid var(--line-2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--soft);transition:background .2s,color .2s,border-color .2s}
-    .ci-wa:hover{background:#25D366;border-color:#25D366;color:#fff}
-
-    /* ── SKELETON ── */
-    .sk-visual{aspect-ratio:3/4;border-radius:4px;margin-bottom:16px}
-    .sk-line{height:11px;margin-bottom:8px;border-radius:3px}
-    .sk-line.w50{width:50%;margin-inline:auto}
-    .sk-line.w80{width:80%;margin-inline:auto}
-    .sk-line.w35{width:35%;height:16px;margin-inline:auto}
-    .sk-visual,.sk-line{background:linear-gradient(90deg,var(--paper) 25%,var(--paper-2) 50%,var(--paper) 75%);background-size:200% 100%;animation:skshimmer 1.5s infinite linear}
-    @keyframes skshimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-
-    /* ── BOŞ DURUM ── */
-    .empty-state{grid-column:1/-1;padding:100px 20px;display:flex;flex-direction:column;align-items:center;gap:16px}
-    .empty-glyph{font-size:3rem;font-weight:300;color:var(--faint)}
-    .empty-title{font-size:1.3rem;font-weight:400;color:var(--ink)}
-    .empty-sub{font-size:.84rem;line-height:1.7;color:var(--faint);text-align:center}
-    .empty-btn{background:var(--ink);color:#fff;border:none;border-radius:999px;padding:13px 36px;font-family:inherit;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:6px}
-    .empty-btn:hover{background:#000}
-
-    /* ── DAHA FAZLA GÖSTER ── */
-    .load-more-area{display:none;text-align:center;padding:60px 0 10px;border-top:1px solid var(--line);margin-top:60px}
-    .load-more-area.visible{display:block}
-    .lm-btn{background:none;border:1px solid var(--line-2);border-radius:999px;padding:15px 52px;font-family:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:all .25s var(--ease)}
-    .lm-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-    .lm-info{font-size:.7rem;letter-spacing:.08em;color:var(--faint);margin-top:18px}
-    .lm-bar{width:120px;height:2px;background:var(--line);border-radius:2px;margin:16px auto 0;position:relative;overflow:hidden}
-    .lm-bar-fill{position:absolute;top:0;left:0;height:100%;background:var(--gold);transition:width .5s ease}
-
-    /* ── WA SABİT BUTON ── */
-    .wa-btn{position:fixed;bottom:28px;right:28px;z-index:9000;display:flex;align-items:center;gap:9px;background:#25D366;color:#fff;padding:13px 20px 13px 16px;border-radius:50px;box-shadow:0 6px 22px rgba(37,211,102,.3);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,box-shadow .2s}
-    .wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.42)}
-
-    /* ── FOOTER (light, ana sayfa ile aynı) ── */
-    footer{background:var(--paper);border-top:1px solid var(--line);padding-top:74px}
-    .news{text-align:center;max-width:520px;margin:0 auto 60px;padding:0 24px}
-    .news .label{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint)}
-    .news h3{font-size:1.4rem;font-weight:300;margin:12px 0 20px}
-    .news .field{display:flex;gap:10px;border:1px solid var(--line-2);background:var(--white);border-radius:999px;padding:6px 6px 6px 22px}
-    .news input{flex:1;border:0;background:transparent;font-family:inherit;font-size:.9rem;color:var(--ink);outline:none}
-    .news button{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:12px 26px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-family:inherit;transition:background .3s}
-    .news button:hover{background:#000}
-    .f-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:44px;padding:54px 44px;border-top:1px solid var(--line);max-width:1480px;margin:0 auto}
-    .f-brand img{height:40px;margin-bottom:18px}
-    .f-brand p{max-width:260px;font-size:.88rem;color:var(--soft);font-weight:300}
-    .f-soc{display:flex;gap:12px;margin-top:20px}
-    .f-soc a{width:38px;height:38px;border:1px solid var(--line-2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--soft);transition:.3s var(--ease)}
-    .f-soc a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-    .f-col h4{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-bottom:18px;font-weight:600}
-    .f-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
-    .f-col a,.f-col li{font-size:.88rem;color:var(--soft);font-weight:300}
-    .f-col a:hover{color:var(--ink)}
-    .f-col .sub{color:var(--faint);line-height:1.7}
-    .f-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 44px 34px;border-top:1px solid var(--line);max-width:1480px;margin:0 auto}
-    .f-bot p{font-size:.76rem;color:var(--faint)}
-    .f-legal{display:flex;gap:20px}
-    .f-legal a{font-size:.76rem;color:var(--faint)}
-    .f-legal a:hover{color:var(--ink)}
-
-    /* ── RESPONSIVE ── */
-    @media(max-width:1200px){.products-grid,.skeleton-grid{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:900px){
-      nav{padding:0 20px}
-      .nl,.nr{display:none}
-      .logo-wrap{padding:0;flex:1;text-align:center}
-      .hamburger{display:flex}
-      .mobile-menu{display:flex}
-      .page-hero{padding:44px 22px 32px;flex-direction:column;align-items:flex-start;gap:22px}
-      .filter-bar{padding:10px 20px;flex-wrap:wrap;gap:8px}
-      .fb-btn{margin:4px 0}
-      .fb-result-count{display:none}
-      .products-wrap{padding:40px 20px 60px}
-      .products-grid,.skeleton-grid{grid-template-columns:repeat(2,1fr);column-gap:18px;row-gap:40px}
-      .f-top{grid-template-columns:1fr 1fr;gap:32px;padding:44px 22px}
-      .f-brand{grid-column:1/-1}
-      .f-bot{flex-direction:column;align-items:flex-start;padding:18px 22px 32px}
-      .wa-btn{bottom:18px;right:18px}
-    }
-    @media(max-width:480px){.products-grid,.skeleton-grid{grid-template-columns:1fr}.f-top{grid-template-columns:1fr}}
-    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.product-card{opacity:1;transform:none}html{scroll-behavior:auto}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koleksiyonlar | Tuna Gold Kuyumculuk, Turgutlu</title>
+<meta name="description" content="Tuna Gold altın yüzük, kolye, küpe ve bilezik koleksiyonları. 14, 18 ve 22 ayar. Fiyat için WhatsApp ile sorun.">
+<meta name="theme-color" content="#2C3B35">
+<meta property="og:title" content="Koleksiyonlar | Tuna Gold Kuyumculuk">
+<meta property="og:description" content="1995'ten beri Turgutlu'da sertifikalı altın takı koleksiyonları.">
+<meta property="og:image" content="https://tuna-gold.com/arkaplan.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<link rel="canonical" href="https://tuna-gold.com/collections.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="panel/icon-192.png">
 </head>
 <body>
 
 <div class="ann">Sertifikalı Altın · Ömür Boyu Güven · 1995'ten Beri Turgutlu</div>
 
-<!-- ═══ NAV ═══ -->
-<nav>
-  <div class="nl">
-    <a href="index.html#kategoriler" class="na">Koleksiyonlar</a>
-    <a href="collections.html?cat=yuzuk" class="na">Yüzükler</a>
-    <a href="collections.html?cat=kolye" class="na">Kolyeler</a>
-    <a href="collections.html?cat=kupe" class="na">Küpeler</a>
-    <a href="collections.html?cat=bilezik" class="na">Bilezikler</a>
+<header id="hdr">
+  <div class="wrap nav">
+    <div class="nav-left">
+      <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+      <a class="nav-link desk" href="index.html#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.400 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.400"/></svg><span>Mağazamız</span></a>
+    </div>
+    <a href="index.html#top" class="logo"><img src="https://tuna-gold.com/logo.png" alt="Tuna Gold"></a>
+    <div class="nav-right">
+      <a class="nav-link" href="tel:+902363120940" aria-label="Bizi arayın: 0236 312 09 40"><span>0236 312 09 40</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3.500l1.500 5-2.200 1.600a12 12 0 0 0 5.600 5.600L16 13l5 1.500V18a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></a>
+    </div>
   </div>
-  <div class="logo-wrap"><a href="index.html"><img src="https://tuna-gold.com/logo.png" alt="Tuna Gold" class="logo-img"></a></div>
-  <div class="nr">
-    <a href="index.html#about" class="na">Hakkımızda</a>
-    <a href="index.html#contact" class="na">İletişim</a>
-    <a href="collections.html" class="na active">Tüm Ürünler</a>
-  </div>
-  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  <ul class="menu">
+    <li><a href="https://tuna-gold.com/collections.html">Tümü</a></li>
+    <li><a href="https://tuna-gold.com/collections.html?cat=yuzuk">Yüzükler</a></li>
+    <li><a href="https://tuna-gold.com/collections.html?cat=kolye">Kolyeler</a></li>
+    <li><a href="https://tuna-gold.com/collections.html?cat=kupe">Küpeler</a></li>
+    <li><a href="https://tuna-gold.com/collections.html?cat=bilezik">Bilezikler</a></li>
+    <li><a href="index.html#about">Hakkımızda</a></li>
+    <li><a href="index.html#contact">İletişim</a></li>
+  </ul>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer">
+  <a href="https://tuna-gold.com/collections.html">Tümü</a>
+  <a href="https://tuna-gold.com/collections.html?cat=yuzuk">Yüzükler</a>
+  <a href="https://tuna-gold.com/collections.html?cat=kolye">Kolyeler</a>
+  <a href="https://tuna-gold.com/collections.html?cat=kupe">Küpeler</a>
+  <a href="https://tuna-gold.com/collections.html?cat=bilezik">Bilezikler</a>
+  <a href="index.html#about">Hakkımızda</a>
+  <a href="index.html#contact">İletişim</a>
 </nav>
 
-<!-- MOBİL MENÜ -->
-<div class="mobile-menu" id="mobile-menu">
-  <img src="https://tuna-gold.com/logo.png" alt="Tuna Gold" class="mm-logo">
-  <a href="index.html" class="mm-link" onclick="closeMM()">Ana Sayfa</a>
-  <a href="collections.html" class="mm-link" onclick="closeMM()">Tüm Ürünler</a>
-  <a href="collections.html?cat=yuzuk" class="mm-link" onclick="closeMM()">Yüzükler</a>
-  <a href="collections.html?cat=kolye" class="mm-link" onclick="closeMM()">Kolyeler</a>
-  <a href="collections.html?cat=kupe" class="mm-link" onclick="closeMM()">Küpeler</a>
-  <a href="collections.html?cat=bilezik" class="mm-link" onclick="closeMM()">Bilezikler</a>
-  <a href="index.html#about" class="mm-link" onclick="closeMM()">Hakkımızda</a>
-  <a href="index.html#contact" class="mm-link" onclick="closeMM()">İletişim</a>
-  <div class="mm-contact">
-    <a href="tel:+902363120940">0236 312 09 40</a>
-    <a href="tel:+905337144284">0533 714 42 84</a>
-    <a href="https://wa.me/905337144284" target="_blank" rel="noopener">WhatsApp</a>
+<main class="wrap">
+  <div class="page-top">
+    <h1 id="baslik">Tüm ürünler</h1>
+    <div class="filters" id="f-kat" role="group" aria-label="Kategori"></div>
+    <div class="filters sub" id="f-ayar" role="group" aria-label="Ayar"></div>
   </div>
-</div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
 
-<!-- ═══ SAYFA BAŞLIĞI ═══ -->
-<div class="page-hero">
-  <div class="ph-left">
-    <div class="ph-breadcrumb"><a href="index.html">Ana Sayfa</a> &nbsp;/&nbsp; Koleksiyonlar</div>
-    <h1 class="ph-title" id="ph-title">Tüm <em>Koleksiyonlar</em></h1>
-    <div class="ph-count" id="ph-count">&nbsp;</div>
-  </div>
-  <div class="ph-right">
-    <div class="sort-wrap">
-      <span class="sort-lbl">Sırala</span>
-      <select class="sort-sel" id="sort-sel">
-        <option value="default">Önerilen</option>
-        <option value="price-asc">Fiyat: Artan</option>
-        <option value="price-desc">Fiyat: Azalan</option>
-        <option value="newest">En Yeniler</option>
-      </select>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ FİLTRE ŞERİDİ ═══ -->
-<div class="filter-bar" id="filter-bar">
-  <div class="fb-item">
-    <button class="fb-btn" id="fb-cat-btn">Kategori <span class="caret">▼</span><span class="fb-active-dot"></span></button>
-    <div class="fb-dropdown" id="fb-cat-dd">
-      <div class="fb-opt"><input type="checkbox" id="c-yuzuk" name="cat" value="yuzuk"><label class="fb-opt-label" for="c-yuzuk">Yüzükler</label></div>
-      <div class="fb-opt"><input type="checkbox" id="c-kolye" name="cat" value="kolye"><label class="fb-opt-label" for="c-kolye">Kolyeler</label></div>
-      <div class="fb-opt"><input type="checkbox" id="c-kupe"  name="cat" value="kupe"><label class="fb-opt-label" for="c-kupe">Küpeler</label></div>
-      <div class="fb-opt"><input type="checkbox" id="c-bil"   name="cat" value="bilezik"><label class="fb-opt-label" for="c-bil">Bilezikler</label></div>
-    </div>
-  </div>
-  <div class="fb-item">
-    <button class="fb-btn" id="fb-kar-btn">Ayar <span class="caret">▼</span><span class="fb-active-dot"></span></button>
-    <div class="fb-dropdown" id="fb-kar-dd">
-      <div class="fb-opt"><input type="checkbox" id="k-14" name="kar" value="14 Ayar"><label class="fb-opt-label" for="k-14">14 Ayar</label></div>
-      <div class="fb-opt"><input type="checkbox" id="k-18" name="kar" value="18 Ayar"><label class="fb-opt-label" for="k-18">18 Ayar</label></div>
-      <div class="fb-opt"><input type="checkbox" id="k-22" name="kar" value="22 Ayar"><label class="fb-opt-label" for="k-22">22 Ayar</label></div>
-    </div>
-  </div>
-  <button class="fb-clear" id="fb-clear">Filtreleri Temizle</button>
-  <div class="fb-result-count" id="fb-result-count"></div>
-</div>
-
-<!-- ═══ ÜRÜNLER ═══ -->
-<div class="products-wrap">
-  <div class="skeleton-grid" id="skeleton">
-    <div class="sk-card"><div class="sk-visual"></div><div class="sk-line w50"></div><div class="sk-line w80"></div><div class="sk-line w35"></div></div>
-    <div class="sk-card"><div class="sk-visual"></div><div class="sk-line w50"></div><div class="sk-line w80"></div><div class="sk-line w35"></div></div>
-    <div class="sk-card"><div class="sk-visual"></div><div class="sk-line w50"></div><div class="sk-line w80"></div><div class="sk-line w35"></div></div>
-    <div class="sk-card"><div class="sk-visual"></div><div class="sk-line w50"></div><div class="sk-line w80"></div><div class="sk-line w35"></div></div>
-  </div>
-  <div class="products-grid" id="grid" style="display:none;"></div>
-  <div class="load-more-area" id="lm-area">
-    <button class="lm-btn" id="lm-btn">Daha Fazla Göster</button>
-    <div class="lm-info" id="lm-info"></div>
-    <div class="lm-bar"><div class="lm-bar-fill" id="lm-bar-fill"></div></div>
-  </div>
-</div>
-
-<!-- WA -->
-<a href="https://wa.me/905337144284?text=Merhaba%2C%20koleksiyonlar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." class="wa-btn" target="_blank" rel="noopener">
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  Bilgi Al
-</a>
-
-<!-- ═══ FOOTER ═══ -->
+<!-- FOOTER -->
 <footer>
-  <div class="news">
-    <span class="label">Takipte Kalın</span>
-    <h3>Yeni koleksiyon ve kampanyalardan ilk siz haberdar olun</h3>
-    <div class="field">
-      <input type="email" placeholder="E-posta adresiniz" aria-label="E-posta">
-      <button type="button">Abone Ol</button>
+  <div class="wrap">
+    <div class="news reveal">
+      <h3>Yeni koleksiyon ve kampanyalardan ilk siz haberdar olun</h3>
+      <a class="pill pill-dark" href="https://wa.me/905337144284?text=Merhaba%2C%20yeni%20koleksiyon%20ve%20kampanyalardan%20haberdar%20olmak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan Yaz</a>
     </div>
-  </div>
-  <div class="f-top">
-    <div class="f-brand">
-      <img src="https://tuna-gold.com/logo.png" alt="Tuna Gold">
-      <p>1995'ten bu yana Turgutlu'dan; geleneksel ustalık ve modern zarafetin buluştuğu adres.</p>
-      <div class="f-soc">
-        <a href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="https://www.facebook.com/profile.php?id=61553205606111" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-        </a>
-        <a href="https://wa.me/905337144284" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </a>
+    <div class="f-top">
+      <div class="f-brand">
+        <img src="https://tuna-gold.com/logo.png" alt="Tuna Gold">
+        <p>1995'ten bu yana Turgutlu'dan; geleneksel ustalık ve modern zarafetin buluştuğu adres.</p>
+        <div class="f-soc">
+          <a href="https://www.instagram.com/tuna_gold/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61553205606111" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+          <a href="https://wa.me/905337144284" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+        </div>
       </div>
+      <div class="f-col"><h4>Koleksiyonlar</h4><ul>
+        <li><a href="https://tuna-gold.com/collections.html?cat=yuzuk">Yüzükler</a></li>
+        <li><a href="https://tuna-gold.com/collections.html?cat=kolye">Kolyeler</a></li>
+        <li><a href="https://tuna-gold.com/collections.html?cat=kupe">Küpeler</a></li>
+        <li><a href="https://tuna-gold.com/collections.html?cat=bilezik">Bilezikler</a></li>
+        <li><a href="https://tuna-gold.com/collections.html">Düğün Koleksiyonu</a></li>
+      </ul></div>
+      <div class="f-col"><h4>Kurumsal</h4><ul>
+        <li><a href="index.html#about">Hakkımızda</a></li>
+        <li><a href="index.html#contact">İletişim</a></li>
+        <li><a href="index.html#hizmetler">Kişiye Özel Tasarım</a></li>
+        <li><a href="index.html#hizmetler">Tamir &amp; Bakım</a></li>
+      </ul></div>
+      <div class="f-col"><h4>İletişim</h4><ul>
+        <li class="sub">Altay Mah. Eczane Sok. No:26<br>Turgutlu, Manisa 45400</li>
+        <li><a href="tel:+902363120940">0236 312 09 40</a></li>
+        <li><a href="tel:+905337144284">0533 714 42 84</a></li>
+        <li class="sub">Hafta içi 09:00 – 19:00 · Cmt 10:00 – 17:00</li>
+      </ul></div>
     </div>
-    <div class="f-col"><h4>Koleksiyonlar</h4><ul>
-      <li><a href="collections.html?cat=yuzuk">Yüzükler</a></li>
-      <li><a href="collections.html?cat=kolye">Kolyeler</a></li>
-      <li><a href="collections.html?cat=kupe">Küpeler</a></li>
-      <li><a href="collections.html?cat=bilezik">Bilezikler</a></li>
-      <li><a href="collections.html">Tüm Ürünler</a></li>
-    </ul></div>
-    <div class="f-col"><h4>Kurumsal</h4><ul>
-      <li><a href="index.html#about">Hakkımızda</a></li>
-      <li><a href="index.html#contact">İletişim</a></li>
-      <li><a href="index.html#contact">Kişiye Özel Tasarım</a></li>
-      <li><a href="index.html#contact">Tamir &amp; Bakım</a></li>
-    </ul></div>
-    <div class="f-col"><h4>İletişim</h4><ul>
-      <li class="sub">Altay Mah. Eczane Sok. No:26<br>Turgutlu, Manisa 45400</li>
-      <li><a href="tel:+902363120940">0236 312 09 40</a></li>
-      <li><a href="tel:+905337144284">0533 714 42 84</a></li>
-      <li class="sub">Hafta içi 09:00 – 19:00 · Cmt 10:00 – 17:00</li>
-    </ul></div>
-  </div>
-  <div class="f-bot">
-    <p>© 2026 Tuna Gold Kuyumculuk. Tüm Hakları Saklıdır.</p>
-    <div class="f-legal"><a href="#">KVKK</a><a href="#">Gizlilik</a><a href="#">Çerez Politikası</a></div>
+    <div class="f-bot">
+      <p>© 2026 Tuna Gold Kuyumculuk. Tüm Hakları Saklıdır.</p>
+      <div class="legal"><a href="#">KVKK</a><a href="#">Gizlilik Politikası</a><a href="#">Çerez Politikası</a></div>
+    </div>
   </div>
 </footer>
 
-<script>
-// ══════════════════════════════════════════════
-// CONFIG — Notion bağlandığında dataSource'u
-// 'worker' yapın ve workerUrl girin
-// ══════════════════════════════════════════════
-const CONFIG = {
-  dataSource: 'mock',   // 'mock' | 'worker'
-  workerUrl: 'https://tuna-gold-notion.workers.dev',
-  pageSize: 8,
-};
-
-// ══════════════════════════════════════════════
-// PLACEHOLDER VERİSİ
-// ══════════════════════════════════════════════
-const MOCK = [
-  { id:'1',  name:'Zeytin Dalı Yüzük',        cat:'yuzuk',   kar:'14 Ayar', w:'2.45 gr', price:12500, tag:'Yeni',       img:null,          img2:null },
-  { id:'2',  name:'Baget Taşlı Bilezik',       cat:'bilezik', kar:'14 Ayar', w:'8.20 gr', price:28900, tag:'Bestseller', img:'bilezik.jpg', img2:null },
-  { id:'3',  name:'Mineli Küpe Koleksiyonu',   cat:'kupe',    kar:'18 Ayar', w:'1.80 gr', price:9800,  tag:'',           img:null,          img2:null },
-  { id:'4',  name:'İnce Zincir Kolye',         cat:'kolye',   kar:'14 Ayar', w:'3.10 gr', price:15200, tag:'',           img:null,          img2:null },
-  { id:'5',  name:'Solitaire Tektaş Yüzük',   cat:'yuzuk',   kar:'18 Ayar', w:'3.80 gr', price:34500, tag:'Bestseller', img:null,          img2:null },
-  { id:'6',  name:'Hasır Bilezik',             cat:'bilezik', kar:'22 Ayar', w:'12.5 gr', price:52000, tag:'',           img:null,          img2:null },
-  { id:'7',  name:'Halka Küpe',                cat:'kupe',    kar:'14 Ayar', w:'2.20 gr', price:8400,  tag:'Yeni',       img:null,          img2:null },
-  { id:'8',  name:'Yılan Zinciri Kolye',       cat:'kolye',   kar:'18 Ayar', w:'5.40 gr', price:22100, tag:'',           img:null,          img2:null },
-  { id:'9',  name:'Çiçek Motifli Yüzük',      cat:'yuzuk',   kar:'14 Ayar', w:'2.90 gr', price:11800, tag:'',           img:'yuzuk.jpg',   img2:null },
-  { id:'10', name:'Kelepçe Bilezik',           cat:'bilezik', kar:'18 Ayar', w:'9.80 gr', price:41000, tag:'',           img:null,          img2:null },
-  { id:'11', name:'Damla Kolye',               cat:'kolye',   kar:'14 Ayar', w:'2.60 gr', price:13600, tag:'Yeni',       img:null,          img2:null },
-  { id:'12', name:'Çiçek Küpe',               cat:'kupe',    kar:'22 Ayar', w:'3.10 gr', price:18300, tag:'',           img:null,          img2:null },
-];
-
-// STATE
-let all = [], filtered = [];
-let activeCats = [], activeKars = [];
-let shown = CONFIG.pageSize;
-
-// ══════════════════════════════════════════════
-// BAŞLAT
-// ══════════════════════════════════════════════
-async function init() {
-  await new Promise(r => setTimeout(r, 700));
-  if (CONFIG.dataSource === 'worker') {
-    try {
-      const res = await fetch(CONFIG.workerUrl);
-      all = await res.json();
-    } catch { all = [...MOCK]; }
-  } else {
-    all = [...MOCK];
-  }
-
-  // URL param ile gelen filtre
-  const urlCat = new URLSearchParams(location.search).get('cat');
-  if (urlCat) {
-    activeCats = [urlCat];
-    const cb = document.querySelector(`input[name="cat"][value="${urlCat}"]`);
-    if (cb) { cb.checked = true; updateFilterBtn('fb-cat-btn', activeCats); }
-  }
-
-  document.getElementById('skeleton').style.display = 'none';
-  document.getElementById('grid').style.display = 'grid';
-  applyAndRender();
-}
-
-// ══════════════════════════════════════════════
-// FİLTRE + SIRALAMA
-// ══════════════════════════════════════════════
-function applyAndRender() {
-  filtered = all.filter(p => {
-    const mc = activeCats.length === 0 || activeCats.includes(p.cat);
-    const mk = activeKars.length === 0  || activeKars.includes(p.kar);
-    return mc && mk;
-  });
-
-  const sv = document.getElementById('sort-sel').value;
-  if (sv === 'price-asc')  filtered.sort((a,b) => (a.price||0)-(b.price||0));
-  if (sv === 'price-desc') filtered.sort((a,b) => (b.price||0)-(a.price||0));
-  if (sv === 'newest')     filtered.sort((a,b) => b.id.localeCompare(a.id));
-
-  shown = CONFIG.pageSize;
-  render();
-  updateUI();
-}
-
-function render() {
-  const grid = document.getElementById('grid');
-  const lmArea = document.getElementById('lm-area');
-  const slice = filtered.slice(0, shown);
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `<div class="empty-state">
-      <div class="empty-glyph">◇</div>
-      <div class="empty-title">Ürün bulunamadı</div>
-      <div class="empty-sub">Seçili filtrelere uygun ürün yok.<br>Filtreleri değiştirip tekrar deneyin.</div>
-      <button class="empty-btn" onclick="clearAll()">Tüm Ürünleri Göster</button>
-    </div>`;
-    lmArea.classList.remove('visible');
-    return;
-  }
-
-  grid.innerHTML = slice.map(cardHTML).join('');
-  // Animasyon
-  requestAnimationFrame(() => {
-    grid.querySelectorAll('.product-card').forEach((el, i) => {
-      setTimeout(() => el.classList.add('visible'), i * 60);
-    });
-  });
-
-  // Load more
-  if (filtered.length > shown) {
-    lmArea.classList.add('visible');
-    document.getElementById('lm-info').textContent = shown + ' / ' + filtered.length + ' ürün gösteriliyor';
-    document.getElementById('lm-bar-fill').style.width = Math.round((shown/filtered.length)*100) + '%';
-  } else {
-    lmArea.classList.remove('visible');
-  }
-}
-
-function loadMore() {
-  shown = Math.min(shown + CONFIG.pageSize, filtered.length);
-  const grid = document.getElementById('grid');
-  const slice = filtered.slice(0, shown);
-  grid.innerHTML = slice.map(cardHTML).join('');
-  requestAnimationFrame(() => {
-    grid.querySelectorAll('.product-card').forEach((el,i) => {
-      setTimeout(() => el.classList.add('visible'), i * 40);
-    });
-  });
-  if (filtered.length > shown) {
-    document.getElementById('lm-info').textContent = shown + ' / ' + filtered.length + ' ürün gösteriliyor';
-    document.getElementById('lm-bar-fill').style.width = Math.round((shown/filtered.length)*100) + '%';
-  } else {
-    document.getElementById('lm-area').classList.remove('visible');
-  }
-}
-
-function updateUI() {
-  document.getElementById('ph-count').textContent = filtered.length + ' ürün';
-  document.getElementById('fb-result-count').textContent = filtered.length + ' ürün';
-  // Clear btn
-  const hasFilter = activeCats.length > 0 || activeKars.length > 0;
-  document.getElementById('fb-clear').classList.toggle('visible', hasFilter);
-}
-
-// ══════════════════════════════════════════════
-// KART HTML
-// ══════════════════════════════════════════════
-function cardHTML(p) {
-  const waMsg = encodeURIComponent(`Merhaba, "${p.name}" ürününüz hakkında bilgi almak istiyorum.`);
-  const badge = p.tag ? `<span class="card-badge ${p.tag==='Yeni'?'new':p.tag==='Bestseller'?'best':'sale'}">${p.tag}</span>` : '';
-  const visual = p.img
-    ? `<img class="img-main" src="${p.img}" alt="${p.name}" loading="lazy">
-       <img class="img-alt" src="${p.img2||p.img}" alt="${p.name}" loading="lazy">`
-    : `<div class="card-placeholder">
-         <div class="cp-ring"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A9A93" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
-         <div class="cp-txt">${p.name}</div>
-       </div>`;
-  const price = p.price
-    ? `<div class="ci-price"><sup>₺</sup>${p.price.toLocaleString('tr-TR')}</div>`
-    : `<div class="ci-price no-price">Fiyat için WhatsApp</div>`;
-
-  return `<a class="product-card" href="https://wa.me/905337144284?text=${waMsg}" target="_blank" rel="noopener">
-    <div class="card-visual">
-      ${badge}${visual}
-      <div class="card-cta"><span class="card-cta-text">WhatsApp'tan Sor</span></div>
-    </div>
-    <div class="card-info">
-      <div class="ci-meta"><span class="ci-karat">${p.kar}</span><span class="ci-weight">${p.w}</span></div>
-      <div class="ci-name">${p.name}</div>
-      <div class="ci-footer">
-        ${price}
-        <a href="https://wa.me/905337144284?text=${waMsg}" target="_blank" rel="noopener" class="ci-wa" onclick="event.stopPropagation()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </a>
-      </div>
-    </div>
-  </a>`;
-}
-
-// ══════════════════════════════════════════════
-// EVENT LISTENERS
-// ══════════════════════════════════════════════
-// Dropdown toggle
-function setupDropdown(btnId, ddId, filterArr, name) {
-  const btn = document.getElementById(btnId);
-  const dd  = document.getElementById(ddId);
-  btn.addEventListener('click', e => {
-    e.stopPropagation();
-    const isOpen = dd.classList.contains('open');
-    closeAllDropdowns();
-    if (!isOpen) { dd.classList.add('open'); btn.classList.add('open'); }
-  });
-  dd.querySelectorAll(`input[name="${name}"]`).forEach(cb => {
-    cb.addEventListener('change', () => {
-      const val = cb.value;
-      if (cb.checked) { if (!filterArr.includes(val)) filterArr.push(val); }
-      else { const i = filterArr.indexOf(val); if (i > -1) filterArr.splice(i, 1); }
-      updateFilterBtn(btnId, filterArr);
-      applyAndRender();
-    });
-  });
-}
-function closeAllDropdowns() {
-  document.querySelectorAll('.fb-dropdown').forEach(d => d.classList.remove('open'));
-  document.querySelectorAll('.fb-btn').forEach(b => b.classList.remove('open'));
-}
-function updateFilterBtn(btnId, arr) {
-  document.getElementById(btnId).classList.toggle('has-filter', arr.length > 0);
-}
-function clearAll() {
-  activeCats = []; activeKars = [];
-  document.querySelectorAll('.fb-opt input').forEach(cb => cb.checked = false);
-  updateFilterBtn('fb-cat-btn', activeCats);
-  updateFilterBtn('fb-kar-btn', activeKars);
-  applyAndRender();
-}
-
-setupDropdown('fb-cat-btn','fb-cat-dd', activeCats, 'cat');
-setupDropdown('fb-kar-btn','fb-kar-dd', activeKars, 'kar');
-document.addEventListener('click', closeAllDropdowns);
-document.querySelectorAll('.fb-dropdown').forEach(d => d.addEventListener('click', e => e.stopPropagation()));
-document.getElementById('fb-clear').addEventListener('click', clearAll);
-document.getElementById('sort-sel').addEventListener('change', applyAndRender);
-document.getElementById('lm-btn').addEventListener('click', loadMore);
-
-// Hamburger
-function closeMM() {
-  document.getElementById('hamburger').classList.remove('open');
-  document.getElementById('mobile-menu').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.getElementById('hamburger').addEventListener('click', function() {
-  this.classList.toggle('open');
-  document.getElementById('mobile-menu').classList.toggle('open');
-  document.body.style.overflow = document.getElementById('mobile-menu').classList.contains('open') ? 'hidden' : '';
-});
-
-init();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
