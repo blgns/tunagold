@@ -18,6 +18,12 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+  // Google haritası yalnızca ziyaretçi isterse yüklenir
+  const h=$('harita');
+  if(h)h.querySelector('button').addEventListener('click',()=>{
+    const f=document.createElement('iframe');f.src=h.dataset.src;f.title='Tuna Gold konumu';h.replaceWith(f);
+  });
+
   // Ürün şeridi okları
   document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('click',()=>{
     const rail=$(b.dataset.rail),card=rail.querySelector('.pcard');
